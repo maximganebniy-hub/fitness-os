@@ -441,4 +441,30 @@
       workouts.push({ name, sets, reps, weight });
       
       db.ref('clients/' + currentClientId).update({ workouts: workouts }).then(() => {
-        closeModal('
+        closeModal('workoutModal');
+        document.getElementById('ex-name').value = '';
+      });
+    }
+
+    function renderWorkouts(client) {
+      const list = document.getElementById('workout-list');
+      list.innerHTML = '';
+      if(!client.workouts || client.workouts.length === 0) {
+        list.innerHTML = '<div style="color:var(--text-muted); font-size:14px;">Пока нет назначенных упражнений.</div>';
+        return;
+      }
+      client.workouts.forEach((w, index) => {
+        list.innerHTML += `
+          <div class="workout-item">
+            <div>
+              <div class="ex-name">${w.name}</div>
+              <div class="ex-details">${w.sets} подх. × ${w.reps} повт.</div>
+            </div>
+            <div class="ex-weight">${w.weight} кг</div>
+          </div>
+        `;
+      });
+    }
+
+    showScreen('dashboard');
+  </
