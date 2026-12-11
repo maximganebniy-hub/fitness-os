@@ -13,7 +13,6 @@
   body { background-color: var(--bg); background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; display: flex; height: 100vh; overflow: hidden; position: relative; }
   body::before { content: ''; position: absolute; inset: 0; background: rgba(6, 7, 10, 0.92); z-index: 1; }
 
-  /* САЙДБАР */
   .sidebar { width: 260px; background: rgba(18, 22, 30, 0.4); backdrop-filter: blur(40px); border-right: 1px solid var(--card-border); padding: 32px 24px; display: flex; flex-direction: column; z-index: 10; }
   .logo { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 40px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
   .logo i { font-size: 24px; filter: drop-shadow(0 0 10px rgba(198,255,61,0.5)); }
@@ -23,19 +22,13 @@
   .nav-item.active { background: linear-gradient(90deg, rgba(198,255,61,0.15) 0%, transparent 100%); color: var(--accent); font-weight: 600; border: 1px solid rgba(198,255,61,0.2); }
   .nav-item i { font-size: 18px; width: 20px; text-align: center; }
 
-  /* КОНТЕНТ */
   .main { flex: 1; padding: 40px 48px; overflow-y: auto; z-index: 10; display: flex; flex-direction: column; gap: 32px; }
-  .screen { display: none; flex-direction: column; gap: 28px; animation: fadeIn 0.4s ease-out; }
-  .screen.active { display: flex; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
   .header { display: flex; justify-content: space-between; align-items: flex-end; }
   .header h1 { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
   .header p { color: var(--text-muted); font-size: 15px; margin-top: 6px; }
   .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #A8E62D 100%); color: #000; border: none; padding: 14px 24px; border-radius: 16px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(198,255,61,0.2); }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(198,255,61,0.4); }
 
-  /* КАРТОЧКИ КЛИЕНТОВ */
   .grid-clients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .card { background: linear-gradient(145deg, rgba(40, 46, 60, 0.8), rgba(18, 22, 30, 0.9)); backdrop-filter: blur(40px); border: 1px solid var(--card-border); border-radius: 28px; padding: 28px; cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1); position: relative; overflow: hidden; }
   .card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(198, 255, 61, 0.4); }
@@ -45,7 +38,6 @@
   .data-val { font-size: 24px; font-weight: 800; }
   .data-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; }
 
-  /* ПЛАН НА ДЕНЬ */
   .day-plan { background: linear-gradient(145deg, rgba(30, 35, 45, 0.6), rgba(18, 22, 30, 0.8)); backdrop-filter: blur(40px); border: 1px solid var(--card-border); border-radius: 28px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
   .day-plan h2 { font-size: 20px; font-weight: 800; margin-bottom: 32px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px; }
   .day-plan h2 i { color: var(--accent); }
@@ -60,11 +52,8 @@
   .plan-info p { font-size: 14px; color: var(--text-muted); }
   .plan-action { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
-  /* МОДАЛЬНЫЕ ОКНА */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); z-index: 1000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; padding: 20px; }
   .modal-overlay.active { display: flex; opacity: 1; }
-  
-  /* ПРОФИЛЬ */
   .profile-modal { background: linear-gradient(145deg, #161A22 0%, #0B0E14 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 36px; padding: 40px; width: 100%; max-width: 900px; max-height: 90vh; overflow-y: auto; box-shadow: 0 40px 80px rgba(0,0,0,0.8); transform: translateY(30px) scale(0.95); transition: 0.4s; position: relative; display: grid; grid-template-columns: 1fr 320px; gap: 32px; }
   .modal-overlay.active .profile-modal { transform: translateY(0) scale(1); }
   .modal-close { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -81,16 +70,13 @@
   .btn-report { background: rgba(198,255,61,0.1); color: var(--accent); border: 1px solid rgba(198,255,61,0.3); padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; transition: 0.2s; width: 100%; }
   .btn-report:hover { background: var(--accent); color: #000; }
 
-  /* ОТЧЕТ */
   .report-modal { background: linear-gradient(135deg, #131A2A 0%, #0D111C 100%); border: 1px solid rgba(255,255,255,0.12); border-radius: 32px; width: 100%; max-width: 520px; padding: 40px; box-shadow: 0 40px 80px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.1); position: relative; overflow: hidden; transform: translateY(30px) scale(0.95); transition: 0.4s; max-height: 90vh; overflow-y: auto; }
   .modal-overlay.active .report-modal { transform: translateY(0) scale(1); }
   .report-modal::before { content: ''; position: absolute; top: -100px; left: -50px; width: 300px; height: 300px; background: var(--accent); filter: blur(120px); opacity: 0.1; border-radius: 50%; }
   .report-modal::after { content: ''; position: absolute; bottom: -100px; right: -50px; width: 300px; height: 300px; background: #F97316; filter: blur(120px); opacity: 0.08; border-radius: 50%; }
-  
   .report-header { text-align: center; margin-bottom: 32px; position: relative; z-index: 2; }
   .report-header h2 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; }
   .report-header p { font-size: 28px; color: #fff; font-weight: 900; letter-spacing: -0.5px; text-shadow: 0 0 30px rgba(255,255,255,0.1); }
-
   .report-stats { display: flex; gap: 12px; margin-bottom: 28px; position: relative; z-index: 2; }
   .report-stat { flex: 1; border-radius: 20px; padding: 20px 16px; text-align: center; position: relative; overflow: hidden; backdrop-filter: blur(10px); }
   .report-stat.stat-weight { background: rgba(198,255,61,0.1); border: 1px solid rgba(198,255,61,0.2); }
@@ -104,10 +90,8 @@
   .stat-weight .val { color: var(--accent); text-shadow: 0 0 20px rgba(198,255,61,0.4); }
   .stat-fat .val { color: #F97316; text-shadow: 0 0 20px rgba(249,115,22,0.4); }
   .stat-work .val { color: #3B82F6; text-shadow: 0 0 20px rgba(59,130,246,0.4); }
-
   .report-chart-wrapper { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 24px 20px 20px 20px; margin-bottom: 28px; position: relative; z-index: 2; }
   .report-chart { height: 200px; width: 100%; position: relative; }
-
   .report-results { background: linear-gradient(135deg, rgba(198,255,61,0.08) 0%, rgba(198,255,61,0.01) 100%); border: 1px solid rgba(198,255,61,0.15); border-radius: 24px; padding: 24px; margin-bottom: 24px; position: relative; z-index: 2; }
   .report-results h4 { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 20px; }
   .result-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -115,13 +99,11 @@
   .result-check { width: 24px; height: 24px; border-radius: 50%; background: rgba(198,255,61,0.15); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 12px; flex-shrink: 0; }
   .result-text { font-size: 14px; color: #fff; font-weight: 500; }
   .result-text span { color: var(--accent); font-weight: 800; }
-
   .report-footer { text-align: center; position: relative; z-index: 2; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; }
   .trainer-title { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
   .trainer-name { font-size: 20px; color: #fff; font-weight: 800; letter-spacing: 0.5px; }
   .trainer-line { width: 30px; height: 2px; background: var(--accent); margin: 12px auto 0; border-radius: 2px; }
 
-  /* ФОРМА */
   .form-group { margin-bottom: 20px; }
   .form-group label { display: block; color: var(--text-muted); font-size: 13px; margin-bottom: 8px; }
   .form-group input, .form-group select { width: 100%; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 16px; color: #fff; font-size: 15px; outline: none; }
@@ -147,73 +129,61 @@
 </style>
 </head>
 <body>
-
-  <div class="sidebar">
+    <div class="sidebar">
     <div class="logo"><i class="fa-solid fa-bolt"></i> Fitness <span>OS</span></div>
-    <div class="nav-item active" id="nav-dash" onclick="showScreen('dashboard')"><i class="fa-solid fa-chart-pie"></i> Дашборд</div>
-    <div class="nav-item" id="nav-clients" onclick="showScreen('dashboard')"><i class="fa-solid fa-users"></i> Клиенты</div>
-    <div class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Шаблоны</div>
+    <div class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Дашборд</div>
+    <div class="nav-item"><i class="fa-solid fa-users"></i> Клиенты</div>
   </div>
 
   <div class="main">
-    <!-- ЭКРАН ДАШБОРДА -->
-    <div id="screen-dashboard" class="screen active">
-      <div class="header">
-        <div><h1>Привет, Тренер! 👋</h1><p>Твоя команда и расписание на сегодня</p></div>
-        <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Добавить клиента</button>
-      </div>
+    <div class="header">
+      <div><h1>Привет, Тренер! 👋</h1><p>Твоя команда и расписание на сегодня</p></div>
+      <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Добавить клиента</button>
+    </div>
 
-      <!-- КАРТОЧКИ КЛИЕНТОВ (Живые) -->
-      <div class="grid-clients" id="clients-grid"></div>
+    <div class="grid-clients" id="clients-grid"></div>
 
-      <!-- ПЛАН НА ДЕНЬ -->
-      <div class="day-plan">
-        <h2><i class="fa-regular fa-calendar-check"></i> План на сегодня</h2>
-        <div class="timeline">
-          <div class="plan-item">
-            <div class="plan-time">18:00</div>
-            <div class="plan-line-wrapper"><div class="plan-dot"></div><div class="plan-line"></div></div>
-            <div class="plan-content">
-              <div class="plan-info"><h3>Алексей</h3><p>Тренировка: Грудь + Трицепс. Проверить технику.</p></div>
-              <button class="plan-action">Открыть</button>
-            </div>
+    <div class="day-plan">
+      <h2><i class="fa-regular fa-calendar-check"></i> План на сегодня</h2>
+      <div class="timeline">
+        <div class="plan-item">
+          <div class="plan-time">18:00</div>
+          <div class="plan-line-wrapper"><div class="plan-dot"></div><div class="plan-line"></div></div>
+          <div class="plan-content">
+            <div class="plan-info"><h3>Алексей</h3><p>Тренировка: Грудь + Трицепс. Проверить технику.</p></div>
+            <button class="plan-action">Открыть</button>
           </div>
-          <div class="plan-item">
-            <div class="plan-time">19:30</div>
-            <div class="plan-line-wrapper"><div class="plan-dot" style="background:#F97316; box-shadow:0 0 15px rgba(249,115,22,0.6);"></div></div>
-            <div class="plan-content">
-              <div class="plan-info"><h3>Мария</h3><p>Созвон. Обсудить питание.</p></div>
-              <button class="plan-action">Позвонить</button>
-            </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-time">19:30</div>
+          <div class="plan-line-wrapper"><div class="plan-dot" style="background:#F97316; box-shadow:0 0 15px rgba(249,115,22,0.6);"></div></div>
+          <div class="plan-content">
+            <div class="plan-info"><h3>Мария</h3><p>Созвон. Обсудить питание.</p></div>
+            <button class="plan-action">Позвонить</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ -->
+  <!-- ДОБАВЛЕНИЕ -->
   <div class="modal-overlay" id="addModal">
     <div class="profile-modal" style="display: block; max-width: 480px; grid-template-columns: 1fr;">
       <div class="modal-close" onclick="closeModal('addModal')"><i class="fa-solid fa-xmark"></i></div>
       <h2 style="margin-bottom: 24px; font-size: 24px;">Новый клиент</h2>
-      <div class="form-group"><label>Имя клиента</label><input type="text" id="in-name" placeholder="Например, Алексей"></div>
+      <div class="form-group"><label>Имя клиента</label><input type="text" id="in-name"></div>
       <div class="form-group"><label>Цель</label>
-        <select id="in-goal">
-          <option value="Набор массы">Набор массы</option>
-          <option value="Похудение">Похудение</option>
-          <option value="Сила">Развитие силы</option>
-        </select>
+        <select id="in-goal"><option value="Набор массы">Набор массы</option><option value="Похудение">Похудение</option></select>
       </div>
-      <div class="form-group"><label>Текущий вес (кг)</label><input type="number" id="in-weight" placeholder="82.4"></div>
-      <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="saveClient()">Сохранить в облако</button>
+      <div class="form-group"><label>Текущий вес (кг)</label><input type="number" id="in-weight"></div>
+      <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="saveClient()">Сохранить</button>
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ПРОФИЛЬ -->
+  <!-- ПРОФИЛЬ -->
   <div class="modal-overlay" id="profileModal">
     <div class="profile-modal">
       <div class="modal-close" onclick="closeModal('profileModal')"><i class="fa-solid fa-xmark"></i></div>
-      
       <div class="modal-left">
         <div class="profile-header">
           <div class="profile-avatar" id="m-avatar">А</div>
@@ -227,70 +197,33 @@
           <div class="chart-wrapper"><canvas id="progressChart"></canvas></div>
         </div>
       </div>
-
       <div class="modal-right">
         <div class="block">
-          <h3><i class="fa-solid fa-user-gear"></i> Состав тела</h3>
-          <div class="comp-item">
-            <div class="comp-header"><span>Жир</span> <span id="m-fat-val" style="color:#F97316;">0%</span></div>
-            <div class="comp-bar"><div class="comp-fill" id="m-fat-bar" style="background:#F97316;"></div></div>
-          </div>
+          <h3><i class="fa-solid fa-user-gear"></i> Тело</h3>
+          <div class="comp-header" style="margin-bottom:8px;"><span>Жир</span> <span id="m-fat-val" style="color:#F97316;">0%</span></div>
+          <div class="comp-bar"><div class="comp-fill" id="m-fat-bar" style="background:#F97316;"></div></div>
         </div>
-        
-        <button class="btn-report" onclick="openReport()">
-          <i class="fa-solid fa-file-invoice"></i> Сформировать отчет
-        </button>
+        <button class="btn-report" onclick="openReport()"><i class="fa-solid fa-file-invoice"></i> Сформировать отчет</button>
       </div>
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ОТЧЕТ -->
+  <!-- ОТЧЕТ -->
   <div class="modal-overlay" id="reportModal">
     <div class="report-modal">
       <div class="modal-close" onclick="closeModal('reportModal')"><i class="fa-solid fa-xmark"></i></div>
-      
-      <div class="report-header">
-        <h2>Отчет о прогрессе</h2>
-        <p id="r-client-name">Алексей</p>
-      </div>
-
+      <div class="report-header"><h2>Отчет о прогрессе</h2><p id="r-client-name">Алексей</p></div>
       <div class="report-stats">
-        <div class="report-stat stat-weight">
-          <div class="lbl">Вес</div>
-          <div class="val" id="r-weight">82.4 кг</div>
-        </div>
-        <div class="report-stat stat-fat">
-          <div class="lbl">% Жира</div>
-          <div class="val orange" id="r-fat">14.8%</div>
-        </div>
-        <div class="report-stat stat-work">
-          <div class="lbl">Тренировок</div>
-          <div class="val green">12</div>
-        </div>
+        <div class="report-stat stat-weight"><div class="lbl">Вес</div><div class="val" id="r-weight">82.4 кг</div></div>
+        <div class="report-stat stat-fat"><div class="lbl">% Жира</div><div class="val orange" id="r-fat">14.8%</div></div>
+        <div class="report-stat stat-work"><div class="lbl">Тренировок</div><div class="val green">12</div></div>
       </div>
-
-      <div class="report-chart-wrapper">
-        <div class="report-chart">
-          <canvas id="reportChart"></canvas>
-        </div>
-      </div>
-
+      <div class="report-chart-wrapper"><div class="report-chart"><canvas id="reportChart"></canvas></div></div>
       <div class="report-results">
         <h4>Твои результаты</h4>
-        <div class="result-item">
-          <div class="result-check"><i class="fa-solid fa-check"></i></div>
-          <div class="result-text">Процент жира снизился на <span>1.7%</span></div>
-        </div>
-        <div class="result-item">
-          <div class="result-check"><i class="fa-solid fa-check"></i></div>
-          <div class="result-text">Прибавка в рабочих весах: <span>+2.5 кг</span></div>
-        </div>
-        <div class="result-item">
-          <div class="result-check"><i class="fa-solid fa-check"></i></div>
-          <div class="result-text">Выполнено тренировок: <span>12 из 12</span></div>
-        </div>
+        <div class="result-item"><div class="result-check"><i class="fa-solid fa-check"></i></div><div class="result-text">Жир снизился на <span>1.7%</span></div></div>
+        <div class="result-item"><div class="result-check"><i class="fa-solid fa-check"></i></div><div class="result-text">Рабочие веса: <span>+2.5 кг</span></div></div>
       </div>
-
       <div class="report-footer">
         <div class="trainer-title">PERSONAL TRAINER</div>
         <div class="trainer-name">Максим Ганебный</div>
@@ -299,94 +232,55 @@
     </div>
   </div>
 
-  <!-- FIREBASE -->
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
   <script>
-    // 1. КОНФИГ FIREBASE
-    const firebaseConfig = { 
-      apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q", 
-      authDomain: "fitness-os-trainer.firebaseapp.com", 
-      databaseURL: "https://fitness-os-trainer-default-rtdb.europe-west1.firebasedatabase.app", 
-      projectId: "fitness-os-trainer", 
-      storageBucket: "fitness-os-trainer.firebasestorage.app", 
-      messagingSenderId: "128176201491", 
-      appId: "1:128176201491:web:992343779ab052a4f484e6" 
-    };
+    const firebaseConfig = { apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q", authDomain: "fitness-os-trainer.firebaseapp.com", databaseURL: "https://fitness-os-trainer-default-rtdb.europe-west1.firebasedatabase.app", projectId: "fitness-os-trainer", storageBucket: "fitness-os-trainer.firebasestorage.app", messagingSenderId: "128176201491", appId: "1:128176201491:web:992343779ab052a4f484e6" };
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.database(), clientsRef = db.ref('clients');
+    const db = firebase.database(), ref = db.ref('clients');
+    let clients = [], cid = null, chart = null, rchart = null;
 
-    let clients = [], currentClientId = null;
-    let chartInstance = null, reportChartInstance = null;
-
-    // 2. СИНХРОНИЗАЦИЯ С ОБЛАКОМ
-    clientsRef.on('value', (snapshot) => {
-      clients = [];
-      const data = snapshot.val();
-      if (data) {
-        clients = Object.keys(data).map(key => {
-          let c = data[key];
-          if (!c.workouts) c.workouts = [];
-          if (!c.history) c.history = [c.weight || 0];
-          return { id: key, ...c };
-        });
-      }
-      renderClients();
-    });
-
-    // 3. ОТРИСОВКА КАРТОЧЕК
-    function renderClients() {
-      const grid = document.getElementById('clients-grid');
-      grid.innerHTML = '';
-      if(clients.length === 0) {
-        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст. Добавьте первого клиента.</div>';
-        return;
-      }
+    ref.on('value', s => { clients = []; const d = s.val(); if(d) clients = Object.keys(d).map(k => ({id:k, ...d[k]})); render(); });
+    
+    function render() {
+      const g = document.getElementById('clients-grid'); g.innerHTML = '';
+      if(!clients.length) g.innerHTML = '<div style="color:#8A9199; grid-column:span 3;">Список пуст.</div>';
       clients.forEach(c => {
-        const L = c.name.charAt(0).toUpperCase(); let col = '#C6FF3D'; let bg = 'rgba(198,255,61,0.1)';
-        if(L === 'М') { col = '#F97316'; bg = 'rgba(249,115,22,0.1)'; }
-        if(L === 'Д') { col = '#3B82F6'; bg = 'rgba(59,130,246,0.1)'; }
-        
-        grid.innerHTML += `
-          <div class="card" onclick="openProfile('${c.id}')">
-            <div class="card-name">${c.name}</div>
-            <div class="card-goal">${c.goal}</div>
-            <div class="card-data">
-              <div><div class="data-val">${c.weight || 0} <span>кг</span></div><div class="data-lbl">Вес</div></div>
-              <div><div class="data-val" style="color:${col};">${c.fat || 0}<span>%</span></div><div class="data-lbl">Жир</div></div>
-            </div>
-          </div>
-        `;
+        g.innerHTML += `<div class="card" onclick="openProfile('${c.id}')"><div class="card-name">${c.name}</div><div class="card-goal">${c.goal}</div><div class="card-data"><div><div class="data-val">${c.weight||0} <span>кг</span></div><div class="data-lbl">Вес</div></div><div><div class="data-val" style="color:#C6FF3D;">${c.fat||0}<span>%</span></div><div class="data-lbl">Жир</div></div></div></div>`;
       });
     }
 
-    // 4. МОДАЛЬНЫЕ ОКНА (ОТКРЫТИЕ / ЗАКРЫТИЕ)
     function openAddModal() { document.getElementById('addModal').classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-    // 5. ДОБАВЛЕНИЕ КЛИЕНТА
     function saveClient() {
-      const name = document.getElementById('in-name').value;
-      const goal = document.getElementById('in-goal').value;
-      const weight = document.getElementById('in-weight').value;
-      if(!name) { alert('Введите имя!'); return; }
-      
-      clientsRef.push({ 
-        name: name, 
-        goal: goal, 
-        weight: parseFloat(weight) || 0, 
-        fat: 0, 
-        cal: 0, 
-        history: [parseFloat(weight) || 0], 
-        workouts: [] 
-      });
-      closeModal('addModal');
-      document.getElementById('in-name').value = '';
-      document.getElementById('in-weight').value = '';
+      const n = document.getElementById('in-name').value;
+      if(!n) return alert('Введите имя');
+      ref.push({name:n, goal:document.getElementById('in-goal').value, weight:parseFloat(document.getElementById('in-weight').value)||0, fat:0, history:[parseFloat(document.getElementById('in-weight').value)||0]});
+      closeModal('addModal'); document.getElementById('in-name').value='';
     }
 
-    // 6. ПРОФИЛЬ
     function openProfile(id) {
-      currentClientId = id; 
-      const c = clients.find(x => x.id === id); 
-      if(!c) return;
+      cid = id; const c = clients.find(x=>x.id===id); if(!c) return;
+      document.getElementById('m-name').innerText = c.name; document.getElementById('m-goal').innerText = c.goal; document.getElementById('m-avatar').innerText = c.name[0].toUpperCase();
+      document.getElementById('m-fat-val').innerText = (c.fat||0)+'%'; document.getElementById('m-fat-bar').style.width = (c.fat||0)+'%';
+      document.getElementById('r-weight').innerText = (c.weight||0)+' кг'; document.getElementById('r-fat').innerText = (c.fat||0)+'%'; document.getElementById('r-client-name').innerText = c.name;
+      document.getElementById('profileModal').classList.add('active');
+      setTimeout(() => {
+        if(chart) chart.destroy();
+        const ctx = document.getElementById('progressChart').getContext('2d'); let gr = ctx.createLinearGradient(0,0,0,200); gr.addColorStop(0,'rgba(198,255,61,0.3)'); gr.addColorStop(1,'rgba(198,255,61,0)');
+        chart = new Chart(ctx, { type:'line', data:{ labels:['1','2','3','4'], datasets:[{data:[c.weight-1, c.weight, c.weight-0.5, c.weight], borderColor:'#C6FF3D', backgroundColor:gr, borderWidth:3, fill:true, tension:0.4}]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{display:false}, y:{display:false}}} });
+      }, 100);
+    }
+
+    function openReport() {
+      closeModal('profileModal'); document.getElementById('reportModal').classList.add('active');
+      setTimeout(() => {
+        if(rchart) rchart.destroy();
+        const ctx = document.getElementById('reportChart').getContext('2d'); let gr = ctx.createLinearGradient(0,0,0,200); gr.addColorStop(0,'rgba(198,255,61,0.4)'); gr.addColorStop(1,'rgba(198,255,61,0)');
+        rchart = new Chart(ctx, { type:'line', data:{labels:['1 мая','8 мая','15 мая','22 мая','29 мая'], datasets:[{data:[83,82.8,82.9,82.6,82.4], borderColor:'#C6FF3D', backgroundColor:gr, borderWidth:2.5, fill:true, tension:0.4, pointRadius:4}, {data:[16.5,16,15.8,15.2,14.8], borderColor:'#F97316', borderWidth:2.5, borderDash:[4,4], tension:0.4, pointRadius:4}]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{grid:{display:false}, ticks:{color:'#8A9199'}}, y:{display:true, grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#8A9199'}}, y1:{display:true, position:'right', grid:{display:false}, ticks:{color:'#8A9199'}}}}});
+      }, 100);
+    }
+  </script>
+</body>
+</html>
