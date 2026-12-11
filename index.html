@@ -6,6 +6,7 @@
 <title>Fitness OS</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
   :root { --bg: #06070A; --accent: #C6FF3D; --card-bg: rgba(22, 26, 34, 0.6); --card-border: rgba(255, 255, 255, 0.08); --text-muted: #8A9199; }
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
@@ -32,11 +33,11 @@
   .data-val { font-size: 24px; font-weight: 800; }
   .data-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; }
 
-  /* СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
   .modal-overlay.active { display: flex; }
   .modal-content { background: linear-gradient(145deg, #161A22 0%, #0B0E14 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 36px; padding: 40px; width: 100%; max-width: 600px; position: relative; }
   .modal-close { position: absolute; top: 24px; right: 24px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .chart-wrapper { height: 200px; width: 100%; margin-top: 24px; position: relative; }
 </style>
 </head>
 <body>
@@ -54,7 +55,6 @@
     </div>
 
     <div class="grid-clients">
-      <!-- Карточка клиента (при клике открывается окно) -->
       <div class="card" onclick="openProfile('Алексей', 'Набор массы', '82.4', '14.8')">
         <div class="card-name">Алексей</div>
         <div class="card-goal">Набор массы</div>
@@ -66,7 +66,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО -->
   <div class="modal-overlay" id="profileModal">
     <div class="modal-content">
       <div class="modal-close" onclick="closeProfile()"><i class="fa-solid fa-xmark"></i></div>
@@ -84,20 +83,70 @@
           <div id="m-fat" style="font-size: 24px; font-weight: 800; color: #F97316;">0 %</div>
         </div>
       </div>
+
+      <!-- График внутри профиля -->
+      <div class="chart-wrapper"><canvas id="clientChart"></canvas></div>
+
+      <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 24px;" onclick="openReport()"><i class="fa-solid fa-file-invoice"></i> Сформировать отчет</button>
+    </div>
+  </div>
+
+  <!-- ОКНО ОТЧЕТА (Упрощенное) -->
+  <div class="modal-overlay" id="reportModal">
+    <div class="modal-content">
+      <div class="modal-close" onclick="closeReport()"><i class="fa-solid fa-xmark"></i></div>
+      <h2 id="r-client-name" style="font-size: 28px; margin-bottom: 4px;">Имя</h2>
+      <p style="color: #8A9199; margin-bottom: 24px;">Отчет о прогрессе</p>
+      <div style="background: rgba(198,255,61,0.1); padding: 16px; border-radius: 16px;">
+        <div style="font-size: 14px; color: #C6FF3D; font-weight: 700;">Твои результаты</div>
+        <div style="font-size: 13px; color: #fff; margin-top: 8px;">Процент жира снизился на 1.7%</div>
+        <div style="font-size: 13px; color: #fff; margin-top: 4px;">Прибавка в рабочих весах: +2.5 кг</div>
+      </div>
+      <div style="text-align: center; margin-top: 24px; font-size: 14px; color: #8A9199;">Персональный тренер<br><b style="color: #fff; font-size: 18px;">Максим Ганебный</b></div>
     </div>
   </div>
 
   <script>
+    let chartInstance = null;
+
     function openProfile(name, goal, weight, fat) {
       document.getElementById('m-name').innerText = name;
       document.getElementById('m-goal').innerText = goal;
       document.getElementById('m-weight').innerText = weight + ' кг';
       document.getElementById('m-fat').innerText = fat + ' %';
+      document.getElementById('r-client-name').innerText = name;
+      
       document.getElementById('profileModal').classList.add('active');
+
+      setTimeout(() => {
+        if(chartInstance) chartInstance.destroy();
+        const ctx = document.getElementById('clientChart').getContext('2d');
+        let grad = ctx.createLinearGradient(0,0,0,200);
+        grad.addColorStop(0, 'rgba(198,255,61,0.3)');
+        grad.addColorStop(1, 'rgba(198,255,61,0)');
+        
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['Нед 1', 'Нед 2', 'Нед 3', 'Нед 4'],
+            datasets: [{ label: 'Вес', data: [80, 81, 80.5, parseFloat(weight)], borderColor: '#C6FF3D', backgroundColor: grad, borderWidth: 3, tension: 0.4, fill: true }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } }
+        });
+      }, 100);
     }
 
     function closeProfile() {
       document.getElementById('profileModal').classList.remove('active');
+    }
+
+    function openReport() {
+      document.getElementById('profileModal').classList.remove('active');
+      document.getElementById('reportModal').classList.add('active');
+    }
+
+    function closeReport() {
+      document.getElementById('reportModal').classList.remove('active');
     }
   </script>
 </body>
