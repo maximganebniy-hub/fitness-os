@@ -285,7 +285,6 @@
       if (data) {
         clients = Object.keys(data).map(key => { 
           let c = data[key];
-          // Защита: если у старого клиента нет массива тренировок, создаем его
           if (!c.workouts) c.workouts = [];
           if (!c.history) c.history = [c.weight || 0];
           return { id: key, ...c }; 
@@ -430,4 +429,16 @@
     
     function saveWorkout() {
       const name = document.getElementById('ex-name').value;
-      const sets = document.getElementById('ex-sets').value
+      const sets = document.getElementById('ex-sets').value;
+      const reps = document.getElementById('ex-reps').value;
+      const weight = document.getElementById('ex-weight').value;
+      
+      if(!name) { alert('Введите название упражнения!'); return; }
+
+      const client = clients.find(c => c.id === currentClientId);
+      let workouts = client.workouts || [];
+      
+      workouts.push({ name, sets, reps, weight });
+      
+      db.ref('clients/' + currentClientId).update({ workouts: workouts }).then(() => {
+        closeModal('
