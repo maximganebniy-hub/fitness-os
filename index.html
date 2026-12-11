@@ -39,14 +39,15 @@
 </style>
 </head>
 <body>
-    <div class="sidebar">
+   <div class="sidebar">
     <div class="logo"><i class="fa-solid fa-bolt"></i> Fitness OS</div>
-    <div class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Дашборд</div>
-    <div class="nav-item"><i class="fa-solid fa-users"></i> Клиенты</div>
+    <div class="nav-item active" onclick="showScreen('dashboard')"><i class="fa-solid fa-chart-pie"></i> Дашборд</div>
+    <div class="nav-item" onclick="showScreen('clients')"><i class="fa-solid fa-users"></i> Клиенты</div>
   </div>
-  <div class="main">
+
+  <div class="main" id="main-content">
     <div class="header">
-      <div><h1>Привет, Тренер! 👋</h1><p>Твоя команда</p></div>
+      <div><h1 id="page-title">Привет, Тренер! 👋</h1><p id="page-subtitle">Твоя команда</p></div>
       <button class="btn" onclick="document.getElementById('addModal').classList.add('active')"><i class="fa-solid fa-plus"></i> Добавить</button>
     </div>
     <div class="grid" id="clients-grid"></div>
@@ -61,7 +62,7 @@
       <button class="btn" style="width: 100%; justify-content: center;" onclick="saveClient()">Сохранить</button>
     </div>
   </div>
-  <div class="modal" id="profileModal">
+    <div class="modal" id="profileModal">
     <div class="modal-content">
       <div class="close" onclick="document.getElementById('profileModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></div>
       <h2 id="m-name" style="font-size: 28px; margin-bottom: 4px;">Имя</h2>
@@ -84,11 +85,15 @@
     ref.on('value', s => {
       clients = []; const d = s.val();
       if(d) clients = Object.keys(d).map(k => ({id:k, ...d[k]}));
+      renderClients();
+    });
+       function renderClients() {
       const g = document.getElementById('clients-grid'); g.innerHTML = '';
+      if(!clients.length) { g.innerHTML = '<div style="color:#8A9199;">Список пуст.</div>'; return; }
       clients.forEach(c => {
         g.innerHTML += `<div class="card" onclick="openProfile('${c.id}')"><div class="card-name">${c.name}</div><div class="card-goal">${c.goal}</div><div class="card-data"><div><div class="data-val">${c.weight||0} <span>кг</span></div><div class="data-lbl">Вес</div></div><div><div class="data-val" style="color:#F97316;">${c.fat||0}<span>%</span></div><div class="data-lbl">Жир</div></div></div></div>`;
       });
-    });
+    }
 
     function saveClient() {
       const n = document.getElementById('in-name').value;
@@ -96,8 +101,7 @@
       ref.push({name:n, goal:document.getElementById('in-goal').value, weight:parseFloat(document.getElementById('in-weight').value)||0, fat:0});
       document.getElementById('addModal').classList.remove('active'); document.getElementById('in-name').value='';
     }
-
-    function openProfile(id) {
+       function openProfile(id) {
       const c = clients.find(x=>x.id===id); if(!c) return;
       document.getElementById('m-name').innerText = c.name; document.getElementById('m-goal').innerText = c.goal;
       document.getElementById('m-weight').innerText = (c.weight||0)+' кг'; document.getElementById('m-fat').innerText = (c.fat||0)+' %';
@@ -107,6 +111,21 @@
         const ctx = document.getElementById('clientChart').getContext('2d'); let gr = ctx.createLinearGradient(0,0,0,200); gr.addColorStop(0,'rgba(198,255,61,0.3)'); gr.addColorStop(1,'rgba(198,255,61,0)');
         chart = new Chart(ctx, { type:'line', data:{ labels:['1','2','3','4'], datasets:[{data:[c.weight-1, c.weight, c.weight-0.5, c.weight], borderColor:'#C6FF3D', backgroundColor:gr, borderWidth:3, fill:true, tension:0.4}]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{display:false}, y:{display:false}}} });
       }, 100);
+    }
+
+    function showScreen(screen) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if(screen === 'dashboard') {
+        document.querySelector('.nav-item:nth-child(1)').classList.add('active');
+        document.getElementById('page-title').innerText = 'Привет, Тренер! 👋';
+        document.getElementById('page-subtitle').innerText = 'Твоя команда';
+        renderClients();
+      } else {
+        document.querySelector('.nav-item:nth-child(2)').classList.add('active');
+        document.getElementById('page-title').innerText = 'База клиентов';
+        document.getElementById('page-subtitle').innerText = 'Все твои подопечные';
+        renderClients();
+      }
     }
   </script>
 </body>
