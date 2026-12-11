@@ -232,53 +232,152 @@
     </div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
   <script>
-    const firebaseConfig = { apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q", authDomain: "fitness-os-trainer.firebaseapp.com", databaseURL: "https://fitness-os-trainer-default-rtdb.europe-west1.firebasedatabase.app", projectId: "fitness-os-trainer", storageBucket: "fitness-os-trainer.firebasestorage.app", messagingSenderId: "128176201491", appId: "1:128176201491:web:992343779ab052a4f484e6" };
+    // 1. КОНФИГ
+    const firebaseConfig = { 
+      apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q", 
+      authDomain: "fitness-os-trainer.firebaseapp.com", 
+      databaseURL: "https://fitness-os-trainer-default-rtdb.europe-west1.firebasedatabase.app", 
+      projectId: "fitness-os-trainer", 
+      storageBucket: "fitness-os-trainer.firebasestorage.app", 
+      messagingSenderId: "128176201491", 
+      appId: "1:128176201491:web:992343779ab052a4f484e6" 
+    };
     firebase.initializeApp(firebaseConfig);
-    const db = firebase.database(), ref = db.ref('clients');
-    let clients = [], cid = null, chart = null, rchart = null;
+    const db = firebase.database(), clientsRef = db.ref('clients');
 
-    ref.on('value', s => { clients = []; const d = s.val(); if(d) clients = Object.keys(d).map(k => ({id:k, ...d[k]})); render(); });
-    
-    function render() {
-      const g = document.getElementById('clients-grid'); g.innerHTML = '';
-      if(!clients.length) g.innerHTML = '<div style="color:#8A9199; grid-column:span 3;">Список пуст.</div>';
+    let clients = [], currentClientId = null, chartInstance = null, reportChartInstance = null;
+
+    // 2. ЗАГРУЗКА ДАННЫХ
+    clientsRef.on('value', (snapshot) => {
+      clients = [];
+      const data = snapshot.val();
+      if (data) {
+        clients = Object.keys(data).map(key => {
+          let c = data[key];
+          if (!c.history) c.history = [c.weight || 0];
+          return { id: key, ...c };
+        });
+      }
+      renderClients();
+    });
+
+    // 3. ОТРИСОВКА КАРТОЧЕК
+    function renderClients() {
+      const grid = document.getElementById('clients-grid');
+      grid.innerHTML = '';
+      if(clients.length === 0) {
+        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст.</div>';
+        return;
+      }
       clients.forEach(c => {
-        g.innerHTML += `<div class="card" onclick="openProfile('${c.id}')"><div class="card-name">${c.name}</div><div class="card-goal">${c.goal}</div><div class="card-data"><div><div class="data-val">${c.weight||0} <span>кг</span></div><div class="data-lbl">Вес</div></div><div><div class="data-val" style="color:#C6FF3D;">${c.fat||0}<span>%</span></div><div class="data-lbl">Жир</div></div></div></div>`;
+        const L = c.name.charAt(0).toUpperCase(); let col = '#C6FF3D'; let bg = 'rgba(198,255,61,0.1)';
+        if(L === 'М') { col = '#F97316'; bg = 'rgba(249,115,22,0.1)'; }
+        if(L === 'Д') { col = '#3B82F6'; bg = 'rgba(59,130,246,0.1)'; }
+        grid.innerHTML += `
+          <div class="card" onclick="openProfile('${c.id}')">
+            <div class="card-name">${c.name}</div>
+            <div class="card-goal">${c.goal}</div>
+            <div class="card-data">
+              <div><div class="data-val">${c.weight || 0} <span>кг</span></div><div class="data-lbl">Вес</div></div>
+              <div><div class="data-val" style="color:${col};">${c.fat || 0}<span>%</span></div><div class="data-lbl">Жир</div></div>
+            </div>
+          </div>
+        `;
       });
     }
 
+    // 4. МОДАЛЬНЫЕ ОКНА
     function openAddModal() { document.getElementById('addModal').classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
+    // 5. ДОБАВЛЕНИЕ КЛИЕНТА
     function saveClient() {
-      const n = document.getElementById('in-name').value;
-      if(!n) return alert('Введите имя');
-      ref.push({name:n, goal:document.getElementById('in-goal').value, weight:parseFloat(document.getElementById('in-weight').value)||0, fat:0, history:[parseFloat(document.getElementById('in-weight').value)||0]});
-      closeModal('addModal'); document.getElementById('in-name').value='';
+      const name = document.getElementById('in-name').value;
+      const goal = document.getElementById('in-goal').value;
+      const weight = document.getElementById('in-weight').value;
+      if(!name) { alert('Введите имя!'); return; }
+      
+      clientsRef.push({ 
+        name: name, goal: goal, weight: parseFloat(weight) || 0, fat: 0, cal: 0, 
+        history: [parseFloat(weight) || 0]
+      });
+      closeModal('addModal');
+      document.getElementById('in-name').value = '';
+      document.getElementById('in-weight').value = '';
     }
 
+    // 6. ПРОФИЛЬ
     function openProfile(id) {
-      cid = id; const c = clients.find(x=>x.id===id); if(!c) return;
-      document.getElementById('m-name').innerText = c.name; document.getElementById('m-goal').innerText = c.goal; document.getElementById('m-avatar').innerText = c.name[0].toUpperCase();
-      document.getElementById('m-fat-val').innerText = (c.fat||0)+'%'; document.getElementById('m-fat-bar').style.width = (c.fat||0)+'%';
-      document.getElementById('r-weight').innerText = (c.weight||0)+' кг'; document.getElementById('r-fat').innerText = (c.fat||0)+'%'; document.getElementById('r-client-name').innerText = c.name;
+      currentClientId = id; 
+      const c = clients.find(x => x.id === id); 
+      if(!c) return;
+      
+      document.getElementById('m-name').innerText = c.name;
+      document.getElementById('m-goal').innerText = c.goal;
+      document.getElementById('m-avatar').innerText = c.name.charAt(0).toUpperCase();
+      document.getElementById('m-fat-val').innerText = (c.fat || 0) + '%';
+      document.getElementById('m-fat-bar').style.width = (c.fat || 0) + '%';
+      
+      document.getElementById('r-weight').innerText = (c.weight || 0) + ' кг';
+      document.getElementById('r-fat').innerText = (c.fat || 0) + '%';
+      document.getElementById('r-client-name').innerText = c.name;
+      
       document.getElementById('profileModal').classList.add('active');
+
       setTimeout(() => {
-        if(chart) chart.destroy();
-        const ctx = document.getElementById('progressChart').getContext('2d'); let gr = ctx.createLinearGradient(0,0,0,200); gr.addColorStop(0,'rgba(198,255,61,0.3)'); gr.addColorStop(1,'rgba(198,255,61,0)');
-        chart = new Chart(ctx, { type:'line', data:{ labels:['1','2','3','4'], datasets:[{data:[c.weight-1, c.weight, c.weight-0.5, c.weight], borderColor:'#C6FF3D', backgroundColor:gr, borderWidth:3, fill:true, tension:0.4}]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{display:false}, y:{display:false}}} });
+        if(chartInstance) chartInstance.destroy();
+        const ctx = document.getElementById('progressChart').getContext('2d');
+        let grad = ctx.createLinearGradient(0,0,0,200);
+        grad.addColorStop(0, 'rgba(198,255,61,0.3)');
+        grad.addColorStop(1, 'rgba(198,255,61,0)');
+        
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['Нед 1', 'Нед 2', 'Нед 3', 'Нед 4'],
+            datasets: [{ label: 'Вес', data: [80, 81, 80.5, parseFloat(c.weight || 0)], borderColor: '#C6FF3D', backgroundColor: grad, borderWidth: 3, tension: 0.4, fill: true }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } }
+        });
       }, 100);
     }
 
+    // 7. ОТЧЕТ
     function openReport() {
-      closeModal('profileModal'); document.getElementById('reportModal').classList.add('active');
+      document.getElementById('profileModal').classList.remove('active');
+      document.getElementById('reportModal').classList.add('active');
+      
       setTimeout(() => {
-        if(rchart) rchart.destroy();
-        const ctx = document.getElementById('reportChart').getContext('2d'); let gr = ctx.createLinearGradient(0,0,0,200); gr.addColorStop(0,'rgba(198,255,61,0.4)'); gr.addColorStop(1,'rgba(198,255,61,0)');
-        rchart = new Chart(ctx, { type:'line', data:{labels:['1 мая','8 мая','15 мая','22 мая','29 мая'], datasets:[{data:[83,82.8,82.9,82.6,82.4], borderColor:'#C6FF3D', backgroundColor:gr, borderWidth:2.5, fill:true, tension:0.4, pointRadius:4}, {data:[16.5,16,15.8,15.2,14.8], borderColor:'#F97316', borderWidth:2.5, borderDash:[4,4], tension:0.4, pointRadius:4}]}, options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{grid:{display:false}, ticks:{color:'#8A9199'}}, y:{display:true, grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#8A9199'}}, y1:{display:true, position:'right', grid:{display:false}, ticks:{color:'#8A9199'}}}}});
+        if(reportChartInstance) reportChartInstance.destroy();
+        const ctx = document.getElementById('reportChart').getContext('2d');
+        
+        let gradWeight = ctx.createLinearGradient(0,0,0,200);
+        gradWeight.addColorStop(0, 'rgba(198,255,61,0.4)');
+        gradWeight.addColorStop(1, 'rgba(198,255,61,0)');
+        
+        reportChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['1 мая', '8 мая', '15 мая', '22 мая', '29 мая'],
+            datasets: [
+              { label: 'Вес (кг)', data: [83, 82.8, 82.9, 82.6, 82.4], borderColor: '#C6FF3D', backgroundColor: gradWeight, borderWidth: 2.5, tension: 0.4, fill: true, pointBackgroundColor: '#131A2A', pointBorderColor: '#C6FF3D', pointBorderWidth: 2, pointRadius: 4, yAxisID: 'y' },
+              { label: '% Жира', data: [16.5, 16, 15.8, 15.2, 14.8], borderColor: '#F97316', borderWidth: 2.5, tension: 0.4, borderDash: [4, 4], pointBackgroundColor: '#131A2A', pointBorderColor: '#F97316', pointBorderWidth: 2, pointRadius: 4, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            layout: { padding: { top: 10, bottom: 0, left: 0, right: 0 } },
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false, drawBorder: false }, ticks: { color: '#8A9199', font: { size: 11, family: 'Inter' } } },
+              y: { display: true, grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false }, ticks: { color: '#8A9199', font: { size: 11, family: 'Inter' } }, position: 'left', min: 81, max: 84 },
+              y1: { display: true, grid: { display: false }, ticks: { color: '#8A9199', font: { size: 11, family: 'Inter' } }, position: 'right', min: 14, max: 17 }
+            }
+          }
+        });
       }, 100);
     }
   </script>
