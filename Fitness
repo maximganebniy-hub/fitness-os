@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitness OS — Full CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg: #06070A; --card-bg: rgba(18, 22, 30, 0.65); --card-border: rgba(255, 255, 255, 0.08);
+    --accent: #C6FF3D; --accent-gradient: linear-gradient(135deg, #C6FF3D, #7DFF3D);
+    --accent-glow: rgba(198, 255, 61, 0.25); --text-main: #FFFFFF; --text-muted: #8A9199;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+  body { background: var(--bg); color: var(--text-main); display:flex; height:100vh; overflow:hidden; position:relative; }
+  
+  .bg-glow-1 { position:absolute; top:-15%; left:-10%; width:700px; height:700px; background:var(--accent); filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
+  .bg-glow-2 { position:absolute; bottom:-20%; right:-10%; width:600px; height:600px; background:#3B82F6; filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
+
+  /* САЙДБАР */
+  .sidebar { width:270px; background: rgba(12, 15, 20, 0.8); backdrop-filter: blur(30px); border-right:1px solid var(--card-border); padding:28px; display:flex; flex-direction:column; z-index:10; }
+  .logo { font-size:24px; font-weight:900; color:var(--accent); margin-bottom:45px; display:flex; align-items:center; gap:12px; letter-spacing:-1px; }
+  .logo span { color:var(--text-main); font-weight:300; }
+  .nav-item { padding:15px 20px; border-radius:16px; margin-bottom:8px; color:var(--text-muted); cursor:pointer; font-size:15px; font-weight:500; display:flex; align-items:center; gap:14px; transition:all 0.3s; border:1px solid transparent; }
+  .nav-item:hover { background:rgba(255,255,255,0.04); color:var(--text-main); }
+  .nav-item.active { background: linear-gradient(90deg, rgba(198,255,61,0.15) 0%, rgba(198,255,61,0.02) 100%); color:var(--accent); font-weight:700; border:1px solid rgba(198,255,61,0.3); }
+  .nav-item i { width:22px; text-align:center; font-size:18px; }
+
+  /* ОСНОВНОЙ КОНТЕНТ */
+  .main { flex:1; padding:36px 48px; overflow-y:auto; display:flex; flex-direction:column; gap:28px; z-index:10; }
+  
+  .screen { display: none; flex-direction: column; gap: 28px; animation: fadeIn 0.4s ease-out; }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .header { display:flex; justify-content:space-between; align-items:center; }
+  .header-left h1 { font-size:34px; font-weight:800; margin-bottom:6px; letter-spacing:-1.5px; }
+  .header-left p { color:var(--text-muted); font-size:15px; }
+  
+  .btn-primary { background:var(--accent); color:#06070A; border:none; padding:14px 24px; border-radius:14px; font-weight:800; font-size:15px; cursor:pointer; display:inline-flex; align-items:center; gap:10px; transition:all 0.3s; box-shadow: 0 8px 25px rgba(198,255,61,0.2); }
+  .btn-primary:hover { background:#B0E632; transform:translateY(-2px); box-shadow: 0 12px 30px rgba(198,255,61,0.4); }
+  .btn-icon { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text-muted); width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:0.3s; }
+  .btn-icon:hover { background:rgba(239,68,68,0.2); color:#EF4444; border-color:#EF4444; }
+
+  .card { background: var(--card-bg); backdrop-filter: blur(30px); border: 1px solid var(--card-border); border-radius:24px; padding:24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+  /* СПИСОК КЛИЕНТОВ */
+  .clients-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
+  .client-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:24px; position:relative; transition:0.3s; }
+  .client-card:hover { border-color:rgba(198,255,61,0.3); box-shadow:0 15px 40px rgba(0,0,0,0.4); }
+  .client-card .top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; }
+  .client-card .avatar { width:56px; height:56px; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; }
+  .client-card .name { font-size:20px; font-weight:800; margin-bottom:4px; cursor:pointer; }
+  .client-card .name:hover { color:var(--accent); }
+  .client-card .goal { font-size:13px; color:var(--text-muted); }
+  .client-card .stats { display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; margin-top:16px; }
+  .client-card .stat-item .val { font-size:18px; font-weight:700; }
+  .client-card .stat-item .lbl { font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .open-profile-btn { position:absolute; bottom:24px; right:24px; background:var(--accent); color:#000; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:0.3s; }
+  .client-card:hover .open-profile-btn { opacity:1; }
+
+  /* МОДАЛЬНЫЕ ОКНА */
+  .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); z-index:100; display:none; align-items:center; justify-content:center; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:#11141A; border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:32px; width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+  .modal h2 { font-size:24px; margin-bottom:20px; }
+  .form-group { margin-bottom:16px; }
+  .form-group label { display:block; font-size:13px; color:var(--text-muted); margin-bottom:8px; font-weight:600; }
+  .form-group input, .form-group select { width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:14px; color:#fff; font-size:15px; outline:none; }
+  .form-group input:focus, .form-group select:focus { border-color:var(--accent); }
+  .modal-actions { display:flex; gap:12px; margin-top:24px; }
+  .btn-cancel { background:rgba(255,255,255,0.05); color:#fff; border:none; padding:14px; border-radius:12px; font-weight:600; cursor:pointer; flex:1; }
+  .btn-save { background:var(--accent); color:#06070A; border:none; padding:14px; border-radius:12px; font-weight:800; cursor:pointer; flex:2; }
+
+  /* ДАШБОРД КЛИЕНТА */
+  .btn-back { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:10px 20px; border-radius:12px; cursor:pointer; display:flex; align-items:center; gap:10px; font-weight:600; font-size:14px; transition:0.3s; width:fit-content; }
+  .btn-back:hover { background:rgba(255,255,255,0.1); }
+  .profile-header { display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:24px; border-radius:24px; border:1px solid var(--card-border); }
+  .profile-header-left { display:flex; align-items:center; gap:24px; }
+  .profile-avatar { width:80px; height:80px; border-radius:24px; background:rgba(198,255,61,0.1); border:2px solid var(--accent); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:var(--accent); }
+  .profile-info h2 { font-size:32px; margin-bottom:6px; }
+  .profile-info p { color:var(--text-muted); font-size:15px; }
+
+  .dashboard-grid { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:20px; margin-top:20px; }
+  .metric-box { background:var(--card-bg); border:1px solid var(--card-border); border-radius:20px; padding:20px; text-align:center; position:relative; }
+  .metric-box .lbl { font-size:13px; color:var(--text-muted); text-transform:uppercase; font-weight:700; margin-bottom:10px; }
+  .metric-box .val { font-size:36px; font-weight:800; color:#fff; }
+  .metric-box .val span { font-size:16px; color:var(--text-muted); }
+  .edit-metric-btn { margin-top:15px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px 16px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; transition:0.3s; width:100%; }
+  .edit-metric-btn:hover { background:var(--accent); color:#000; border-color:var(--accent); }
+
+  .chart-container { grid-column: span 2; background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:24px; }
+</style>
+</head>
+<body>
+
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- САЙДБАР -->
+  <div class="sidebar">
+    <div class="logo"><i class="fa-solid fa-bolt"></i> Fitness <span>OS</span></div>
+    <div class="nav-item active" id="nav-dash" onclick="showScreen('dashboard')"><i class="fa-solid fa-chart-pie"></i> Главная</div>
+    <div class="nav-item" id="nav-clients" onclick="showScreen('clients')"><i class="fa-solid fa-users"></i> Мои клиенты</div>
+    <div class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Шаблоны</div>
+    <div class="nav-item"><i class="fa-solid fa-book-open"></i> Упражнения</div>
+    <div class="nav-item" style="margin-top:auto; border-top:1px solid rgba(255,255,255,0.05); padding-top:24px;"><i class="fa-solid fa-gear"></i> Настройки</div>
+  </div>
+
+  <div class="main">
+    
+    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+    <div id="screen-dashboard" class="screen active">
+      <div class="header">
+        <div class="header-left"><h1>Привет, Тренер!</h1><p>Твоя рабочая панель</p></div>
+      </div>
+      <div class="card" style="text-align:center; padding:60px;">
+        <h2 style="margin-bottom:10px;">База клиентов</h2>
+        <p style="color:var(--text-muted); margin-bottom:20px;">Перейди во вкладку «Мои клиенты», чтобы управлять списком.</p>
+        <button class="btn-primary" onclick="showScreen('clients')">Перейти к клиентам <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 2: СПИСОК КЛИЕНТОВ -->
+    <div id="screen-clients" class="screen">
+      <div class="header">
+        <div class="header-left"><h1>Мои клиенты</h1><p>Нажми на клиента, чтобы открыть его дашборд</p></div>
+        <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Добавить клиента</button>
+      </div>
+      <div class="clients-grid" id="clients-list"></div>
+    </div>
+
+    <!-- ЭКРАН 3: ДАШБОРД КЛИЕНТА -->
+    <div id="screen-profile" class="screen">
+      <div class="btn-back" onclick="showScreen('clients')"><i class="fa-solid fa-arrow-left"></i> Назад к клиентам</div>
+      
+      <div class="profile-header">
+        <div class="profile-header-left">
+          <div class="profile-avatar" id="p-avatar">А</div>
+          <div class="profile-info">
+            <h2 id="p-name">Имя</h2>
+            <p id="p-goal">Цель</p>
+          </div>
+        </div>
+        <button class="btn-icon" onclick="deleteCurrentClient()" title="Удалить клиента"><i class="fa-solid fa-trash"></i></button>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Метрики -->
+        <div class="metric-box">
+          <div class="lbl">Вес</div>
+          <div class="val" id="d-weight">0 <span>кг</span></div>
+          <button class="edit-metric-btn" onclick="openMetricModal('weight')">Обновить вес</button>
+        </div>
+        <div class="metric-box">
+          <div class="lbl">% Жира</div>
+          <div class="val" id="d-fat">0 <span>%</span></div>
+          <button class="edit-metric-btn" onclick="openMetricModal('fat')">Обновить % жира</button>
+        </div>
+        <div class="metric-box">
+          <div class="lbl">Калории</div>
+          <div class="val" id="d-cal">0 <span>ккал</span></div>
+          <button class="edit-metric-btn" onclick="openMetricModal('cal')">Обновить калории</button>
+        </div>
+
+        <!-- График -->
+        <div class="chart-container">
+          <h3 style="margin-bottom:15px; font-size:18px;">Динамика веса</h3>
+          <div style="position:relative; height:220px; width:100%;"><canvas id="clientChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <h2>Новый клиент</h2>
+      <div class="form-group">
+        <label>Имя</label>
+        <input type="text" id="input-name" placeholder="Имя клиента">
+      </div>
+      <div class="form-group">
+        <label>Цель</label>
+        <select id="input-goal">
+          <option value="Набор массы">Набор массы</option>
+          <option value="Похудение">Похудение</option>
+          <option value="Сила">Развитие силы</option>
+          <option value="Тонус">Тонус и здоровье</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('addModal')">Отмена</button>
+        <button class="btn-save" onclick="saveClient()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ВВОД МЕТРИК -->
+  <div class="modal-overlay" id="metricModal">
+    <div class="modal">
+      <h2 id="metric-title">Обновить</h2>
+      <div class="form-group">
+        <label>Новое значение</label>
+        <input type="number" id="metric-input" step="0.1" placeholder="Введите цифру">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('metricModal')">Отмена</button>
+        <button class="btn-save" onclick="saveMetric()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- БАЗА ДАННЫХ ---
+    // Пытаемся загрузить из памяти браузера. Если пусто - создаем стартовых.
+    let clients = JSON.parse(localStorage.getItem('fitnessOS_clients')) || [
+      { id: 1, name: 'Алексей', goal: 'Набор массы', weight: 82.4, fat: 14.8, cal: 2500, history: [84, 83.5, 82.9, 82.4] },
+      { id: 2, name: 'Мария', goal: 'Похудение', weight: 61.2, fat: 22.0, cal: 1800, history: [63, 62.5, 61.8, 61.2] }
+    ];
+
+    let currentClientId = null;
+    let metricToUpdate = '';
+    let chartInstance = null;
+
+    // Сохранение в память
+    function saveToStorage() {
+      localStorage.setItem('fitnessOS_clients', JSON.stringify(clients));
+    }
+
+    // --- ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ---
+    function showScreen(screenName) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + screenName).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if(screenName === 'clients' || screenName === 'profile') document.getElementById('nav-clients').classList.add('active');
+      else document.getElementById('nav-dash').classList.add('active');
+
+      if(screenName === 'clients') renderClients();
+    }
+
+    // --- ОТРИСОВКА СПИСКА ---
+    function renderClients() {
+      const grid = document.getElementById('clients-list');
+      grid.innerHTML = '';
+      if(clients.length === 0) {
+        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст. Добавьте клиента.</div>';
+        return;
+      }
+
+      clients.forEach(c => {
+        const firstLetter = c.name.charAt(0).toUpperCase();
+        let color = '#C6FF3D'; let bg = 'rgba(198,255,61,0.1)';
+        if(firstLetter === 'М') { color = '#F97316'; bg = 'rgba(249,115,22,0.1)'; }
+        if(firstLetter === 'Д') { color = '#3B82F6'; bg = 'rgba(59,130,246,0.1)'; }
+
+        grid.innerHTML += `
+          <div class="client-card">
+            <div class="top">
+              <div class="avatar" style="color:${color}; background:${bg};">${firstLetter}</div>
+              <button class="btn-icon" onclick="deleteClient(${c.id}, event)" title="Удалить"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="name" onclick="openProfile(${c.id})">${c.name}</div>
+            <div class="goal">${c.goal}</div>
+            <div class="stats">
+              <div class="stat-item"><div class="val">${c.weight} кг</div><div class="lbl">Вес</div></div>
+              <div class="stat-item"><div class="val" style="color:${color};">${c.fat}%</div><div class="lbl">Жир</div></div>
+            </div>
+            <div class="open-profile-btn" onclick="openProfile(${c.id})"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        `;
+      });
+    }
+
+    // --- ДОБАВЛЕНИЕ КЛИЕНТА ---
+    function openAddModal() { document.getElementById('addModal').classList.add('active'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    function saveClient() {
+      const name = document.getElementById('input-name').value;
+      const goal = document.getElementById('input-goal').value;
+      if(!name) { alert('Введите имя!'); return; }
+
+      clients.push({
+        id: Date.now(), name: name, goal: goal, 
+        weight: 0, fat: 0, cal: 0, history: [0, 0, 0, 0]
+      });
+      saveToStorage();
+      closeModal('addModal');
+      renderClients();
+      document.getElementById('input-name').value = '';
+    }
+
+    // --- УДАЛЕНИЕ ---
+    function deleteClient(id, event) {
+      event.stopPropagation(); // Чтобы не открылся профиль
+      if(confirm('Удалить клиента?')) {
+        clients = clients.filter(c => c.id !== id);
+        saveToStorage();
+        renderClients();
+      }
+    }
+
+    function deleteCurrentClient() {
+      if(confirm('Удалить этого клиента навсегда?')) {
+        clients = clients.filter(c => c.id !== currentClientId);
+        saveToStorage();
+        showScreen('clients');
+      }
+    }
+
+    // --- ПРОФИЛЬ (ДАШБОРД) ---
+    function openProfile(id) {
+      currentClientId = id;
+      const client = clients.find(c => c.id === id);
+      if(!client) return;
+
+      document.getElementById('p-avatar').innerText = client.name.charAt(0).toUpperCase();
+      document.getElementById('p-name').innerText = client.name;
+      document.getElementById('p-goal').innerText = 'Цель: ' + client.goal;
+      
+      updateProfileMetrics();
+      showScreen('profile');
+
+      // График
+      if(chartInstance) chartInstance.destroy();
+      const ctx = document.getElementById('clientChart').getContext('2d');
+      let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+      gradient.addColorStop(0, 'rgba(198, 255, 61, 0.4)');
+      gradient.addColorStop(1, 'rgba(198, 255, 61, 0.0)');
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['1 нед', '2 нед', '3 нед', 'Сейчас'],
+          datasets: [{ label: 'Вес', data: client.history, borderColor: '#C6FF3D', backgroundColor: gradient, borderWidth: 3, fill: true, tension: 0.4, pointBackgroundColor: '#06070A', pointBorderColor: '#C6FF3D', pointBorderWidth: 2 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,0.05)' } } } }
+      });
+    }
+
+    function updateProfileMetrics() {
+      const client = clients.find(c => c.id === currentClientId);
+      document.getElementById('d-weight').innerHTML = `${client.weight} <span>кг</span>`;
+      document.getElementById('d-fat').innerHTML = `${client.fat} <span>%</span>`;
+      document.getElementById('d-cal').innerHTML = `${client.cal} <span>ккал</span>`;
+    }
+
+    // --- ВВОД МЕТРИК ---
+    function openMetricModal(type) {
+      metricToUpdate = type;
+      const client = clients.find(c => c.id === currentClientId);
+      let title = '';
+      let val = 0;
+      
+      if(type === 'weight') { title = 'Новый вес (кг)'; val = client.weight; }
+      if(type === 'fat') { title = 'Новый % жира'; val = client.fat; }
+      if(type === 'cal') { title = 'Новая норма калорий'; val = client.cal; }
+
+      document.getElementById('metric-title').innerText = title;
+      document.getElementById('metric-input').value = val;
+      document.getElementById('metricModal').classList.add('active');
+    }
+
+    function saveMetric() {
+      const val = parseFloat(document.getElementById('metric-input').value);
+      if(isNaN(val)) return;
+
+      const client = clients.find(c => c.id === currentClientId);
+      if(metricToUpdate === 'weight') {
+        client.weight = val;
+        client.history.push(val);
+        if(client.history.length > 5) client.history.shift(); // Оставляем последние 5
+      }
+      if(metricToUpdate === 'fat') client.fat = val;
+      if(metricToUpdate === 'cal') client.cal = val;
+
+      saveToStorage();
+      closeModal('metricModal');
+      updateProfileMetrics();
+      
+      // Обновляем график, если меняли вес
+      if(metricToUpdate === 'weight') openProfile(currentClientId); 
+    }
+
+    // Старт
+    renderClients();
+  </script>
+</body>
+</html>
