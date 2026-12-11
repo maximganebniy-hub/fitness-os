@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fitness OS — Full CRM</title>
+<title>Fitness OS — Cloud CRM</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -114,11 +114,11 @@
     <!-- ЭКРАН 1: ГЛАВНАЯ -->
     <div id="screen-dashboard" class="screen active">
       <div class="header">
-        <div class="header-left"><h1>Привет, Тренер!</h1><p>Твоя рабочая панель</p></div>
+        <div class="header-left"><h1>Привет, Тренер!</h1><p>Твоя облачная панель</p></div>
       </div>
       <div class="card" style="text-align:center; padding:60px;">
-        <h2 style="margin-bottom:10px;">База клиентов</h2>
-        <p style="color:var(--text-muted); margin-bottom:20px;">Перейди во вкладку «Мои клиенты», чтобы управлять списком.</p>
+        <h2 style="margin-bottom:10px;">База данных подключена</h2>
+        <p style="color:var(--text-muted); margin-bottom:20px;">Теперь твои данные синхронизируются между всеми устройствами.</p>
         <button class="btn-primary" onclick="showScreen('clients')">Перейти к клиентам <i class="fa-solid fa-arrow-right"></i></button>
       </div>
     </div>
@@ -129,7 +129,9 @@
         <div class="header-left"><h1>Мои клиенты</h1><p>Нажми на клиента, чтобы открыть его дашборд</p></div>
         <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Добавить клиента</button>
       </div>
-      <div class="clients-grid" id="clients-list"></div>
+      <div class="clients-grid" id="clients-list">
+        <!-- Сюда падают клиенты из Firebase -->
+      </div>
     </div>
 
     <!-- ЭКРАН 3: ДАШБОРД КЛИЕНТА -->
@@ -214,22 +216,52 @@
     </div>
   </div>
 
-  <script>
-    // --- БАЗА ДАННЫХ ---
-    // Пытаемся загрузить из памяти браузера. Если пусто - создаем стартовых.
-    let clients = JSON.parse(localStorage.getItem('fitnessOS_clients')) || [
-      { id: 1, name: 'Алексей', goal: 'Набор массы', weight: 82.4, fat: 14.8, cal: 2500, history: [84, 83.5, 82.9, 82.4] },
-      { id: 2, name: 'Мария', goal: 'Похудение', weight: 61.2, fat: 22.0, cal: 1800, history: [63, 62.5, 61.8, 61.2] }
-    ];
+  <!-- ПОДКЛЮЧАЕМ FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 
+  <script>
+    // --- КОНФИГ FIREBASE (ТВОИ КЛЮЧИ) ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q",
+      authDomain: "fitness-os-trainer.firebaseapp.com",
+      databaseURL: "https://fitness-os-trainer-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "fitness-os-trainer",
+      storageBucket: "fitness-os-trainer.firebasestorage.app",
+      messagingSenderId: "128176201491",
+      appId: "1:128176201491:web:992343779ab052a4f484e6"
+    };
+
+    // Инициализация Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const clientsRef = db.ref('clients'); // Ссылка на раздел клиентов
+
+    let clients = []; // Локальная копия для отрисовки
     let currentClientId = null;
     let metricToUpdate = '';
     let chartInstance = null;
 
-    // Сохранение в память
-    function saveToStorage() {
-      localStorage.setItem('fitnessOS_clients', JSON.stringify(clients));
-    }
+    // --- СИНХРОНИЗАЦИЯ С ОБЛАКОМ ---
+    // Эта функция срабатывает каждый раз, когда данные в облаке меняются
+    clientsRef.on('value', (snapshot) => {
+      clients = [];
+      const data = snapshot.val();
+      if (data) {
+        // Firebase отдает данные в виде объекта, превращаем в массив
+        clients = Object.keys(data).map(key => {
+          return { id: key, ...data[key] };
+        });
+      }
+      
+      // Если мы на экране списка или профиля — обновляем картинку
+      if(document.getElementById('screen-clients').classList.contains('active')) {
+        renderClients();
+      }
+      if(document.getElementById('screen-profile').classList.contains('active') && currentClientId) {
+        updateProfileMetrics();
+      }
+    });
 
     // --- ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ---
     function showScreen(screenName) {
@@ -248,7 +280,7 @@
       const grid = document.getElementById('clients-list');
       grid.innerHTML = '';
       if(clients.length === 0) {
-        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст. Добавьте клиента.</div>';
+        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст. Добавьте первого клиента в облако.</div>';
         return;
       }
 
@@ -262,21 +294,21 @@
           <div class="client-card">
             <div class="top">
               <div class="avatar" style="color:${color}; background:${bg};">${firstLetter}</div>
-              <button class="btn-icon" onclick="deleteClient(${c.id}, event)" title="Удалить"><i class="fa-solid fa-xmark"></i></button>
+              <button class="btn-icon" onclick="deleteClient('${c.id}', event)" title="Удалить"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="name" onclick="openProfile(${c.id})">${c.name}</div>
+            <div class="name" onclick="openProfile('${c.id}')">${c.name}</div>
             <div class="goal">${c.goal}</div>
             <div class="stats">
-              <div class="stat-item"><div class="val">${c.weight} кг</div><div class="lbl">Вес</div></div>
-              <div class="stat-item"><div class="val" style="color:${color};">${c.fat}%</div><div class="lbl">Жир</div></div>
+              <div class="stat-item"><div class="val">${c.weight || 0} кг</div><div class="lbl">Вес</div></div>
+              <div class="stat-item"><div class="val" style="color:${color};">${c.fat || 0}%</div><div class="lbl">Жир</div></div>
             </div>
-            <div class="open-profile-btn" onclick="openProfile(${c.id})"><i class="fa-solid fa-arrow-right"></i></div>
+            <div class="open-profile-btn" onclick="openProfile('${c.id}')"><i class="fa-solid fa-arrow-right"></i></div>
           </div>
         `;
       });
     }
 
-    // --- ДОБАВЛЕНИЕ КЛИЕНТА ---
+    // --- ДОБАВЛЕНИЕ КЛИЕНТА (В ОБЛАКО) ---
     function openAddModal() { document.getElementById('addModal').classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -285,30 +317,31 @@
       const goal = document.getElementById('input-goal').value;
       if(!name) { alert('Введите имя!'); return; }
 
-      clients.push({
-        id: Date.now(), name: name, goal: goal, 
-        weight: 0, fat: 0, cal: 0, history: [0, 0, 0, 0]
+      // Отправляем в Firebase
+      clientsRef.push({
+        name: name,
+        goal: goal,
+        weight: 0,
+        fat: 0,
+        cal: 0,
+        history: [0]
       });
-      saveToStorage();
+      
       closeModal('addModal');
-      renderClients();
       document.getElementById('input-name').value = '';
     }
 
     // --- УДАЛЕНИЕ ---
     function deleteClient(id, event) {
-      event.stopPropagation(); // Чтобы не открылся профиль
-      if(confirm('Удалить клиента?')) {
-        clients = clients.filter(c => c.id !== id);
-        saveToStorage();
-        renderClients();
+      event.stopPropagation();
+      if(confirm('Удалить клиента из облака?')) {
+        db.ref('clients/' + id).remove();
       }
     }
 
     function deleteCurrentClient() {
       if(confirm('Удалить этого клиента навсегда?')) {
-        clients = clients.filter(c => c.id !== currentClientId);
-        saveToStorage();
+        db.ref('clients/' + currentClientId).remove();
         showScreen('clients');
       }
     }
@@ -325,41 +358,47 @@
       
       updateProfileMetrics();
       showScreen('profile');
+      drawChart(client);
+    }
 
-      // График
+    function updateProfileMetrics() {
+      const client = clients.find(c => c.id === currentClientId);
+      if(!client) return;
+      document.getElementById('d-weight').innerHTML = `${client.weight || 0} <span>кг</span>`;
+      document.getElementById('d-fat').innerHTML = `${client.fat || 0} <span>%</span>`;
+      document.getElementById('d-cal').innerHTML = `${client.cal || 0} <span>ккал</span>`;
+    }
+
+    // --- ГРАФИК ---
+    function drawChart(client) {
       if(chartInstance) chartInstance.destroy();
       const ctx = document.getElementById('clientChart').getContext('2d');
       let gradient = ctx.createLinearGradient(0, 0, 0, 400);
       gradient.addColorStop(0, 'rgba(198, 255, 61, 0.4)');
       gradient.addColorStop(1, 'rgba(198, 255, 61, 0.0)');
 
+      let history = client.history || [client.weight || 0];
+      let labels = history.map((_, i) => `Запись ${i+1}`);
+
       chartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['1 нед', '2 нед', '3 нед', 'Сейчас'],
-          datasets: [{ label: 'Вес', data: client.history, borderColor: '#C6FF3D', backgroundColor: gradient, borderWidth: 3, fill: true, tension: 0.4, pointBackgroundColor: '#06070A', pointBorderColor: '#C6FF3D', pointBorderWidth: 2 }]
+          labels: labels,
+          datasets: [{ label: 'Вес', data: history, borderColor: '#C6FF3D', backgroundColor: gradient, borderWidth: 3, fill: true, tension: 0.4, pointBackgroundColor: '#06070A', pointBorderColor: '#C6FF3D', pointBorderWidth: 2 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,0.05)' } } } }
       });
     }
 
-    function updateProfileMetrics() {
-      const client = clients.find(c => c.id === currentClientId);
-      document.getElementById('d-weight').innerHTML = `${client.weight} <span>кг</span>`;
-      document.getElementById('d-fat').innerHTML = `${client.fat} <span>%</span>`;
-      document.getElementById('d-cal').innerHTML = `${client.cal} <span>ккал</span>`;
-    }
-
-    // --- ВВОД МЕТРИК ---
+    // --- ВВОД МЕТРИК (В ОБЛАКО) ---
     function openMetricModal(type) {
       metricToUpdate = type;
       const client = clients.find(c => c.id === currentClientId);
-      let title = '';
-      let val = 0;
+      let title = ''; let val = 0;
       
-      if(type === 'weight') { title = 'Новый вес (кг)'; val = client.weight; }
-      if(type === 'fat') { title = 'Новый % жира'; val = client.fat; }
-      if(type === 'cal') { title = 'Новая норма калорий'; val = client.cal; }
+      if(type === 'weight') { title = 'Новый вес (кг)'; val = client.weight || 0; }
+      if(type === 'fat') { title = 'Новый % жира'; val = client.fat || 0; }
+      if(type === 'cal') { title = 'Новая норма калорий'; val = client.cal || 0; }
 
       document.getElementById('metric-title').innerText = title;
       document.getElementById('metric-input').value = val;
@@ -371,24 +410,28 @@
       if(isNaN(val)) return;
 
       const client = clients.find(c => c.id === currentClientId);
-      if(metricToUpdate === 'weight') {
-        client.weight = val;
-        client.history.push(val);
-        if(client.history.length > 5) client.history.shift(); // Оставляем последние 5
-      }
-      if(metricToUpdate === 'fat') client.fat = val;
-      if(metricToUpdate === 'cal') client.cal = val;
+      let updates = {};
 
-      saveToStorage();
-      closeModal('metricModal');
-      updateProfileMetrics();
-      
-      // Обновляем график, если меняли вес
-      if(metricToUpdate === 'weight') openProfile(currentClientId); 
+      if(metricToUpdate === 'weight') {
+        updates.weight = val;
+        let newHistory = client.history || [];
+        newHistory.push(val);
+        if(newHistory.length > 10) newHistory.shift(); // Оставляем 10
+        updates.history = newHistory;
+      }
+      if(metricToUpdate === 'fat') updates.fat = val;
+      if(metricToUpdate === 'cal') updates.cal = val;
+
+      // Отправляем изменения в Firebase
+      db.ref('clients/' + currentClientId).update(updates).then(() => {
+        closeModal('metricModal');
+        if(metricToUpdate === 'weight') drawChart(clients.find(c => c.id === currentClientId));
+      });
     }
 
-    // Старт
-    renderClients();
+    // --- СТАРТ ---
+    // При загрузке, если мы не на главной, запускаем проверку облака
+    showScreen('dashboard');
   </script>
 </body>
 </html>
