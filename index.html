@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Fitness OS — Cloud CRM</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -13,12 +13,13 @@
     --accent: #C6FF3D; --accent-gradient: linear-gradient(135deg, #C6FF3D, #7DFF3D);
     --accent-glow: rgba(198, 255, 61, 0.25); --text-main: #FFFFFF; --text-muted: #8A9199;
   }
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
   body { background: var(--bg); color: var(--text-main); display:flex; height:100vh; overflow:hidden; position:relative; }
   
   .bg-glow-1 { position:absolute; top:-15%; left:-10%; width:700px; height:700px; background:var(--accent); filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
   .bg-glow-2 { position:absolute; bottom:-20%; right:-10%; width:600px; height:600px; background:#3B82F6; filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
 
+  /* САЙДБАР (ДЛЯ ПК) */
   .sidebar { width:270px; background: rgba(12, 15, 20, 0.8); backdrop-filter: blur(30px); border-right:1px solid var(--card-border); padding:28px; display:flex; flex-direction:column; z-index:10; }
   .logo { font-size:24px; font-weight:900; color:var(--accent); margin-bottom:45px; display:flex; align-items:center; gap:12px; letter-spacing:-1px; }
   .logo span { color:var(--text-main); font-weight:300; }
@@ -27,18 +28,20 @@
   .nav-item.active { background: linear-gradient(90deg, rgba(198,255,61,0.15) 0%, rgba(198,255,61,0.02) 100%); color:var(--accent); font-weight:700; border:1px solid rgba(198,255,61,0.3); }
   .nav-item i { width:22px; text-align:center; font-size:18px; }
 
-  .main { flex:1; padding:36px 48px; overflow-y:auto; display:flex; flex-direction:column; gap:28px; z-index:10; }
+  /* ОСНОВНОЙ КОНТЕНТ */
+  .main { flex:1; padding:36px 48px; overflow-y:auto; display:flex; flex-direction:column; gap:28px; z-index:10; height: 100vh; }
+  
   .screen { display: none; flex-direction: column; gap: 28px; animation: fadeIn 0.4s ease-out; }
   .screen.active { display: flex; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-  .header { display:flex; justify-content:space-between; align-items:center; }
+  .header { display:flex; justify-content:space-between; align-items:center; flex-wrap: wrap; gap: 15px; }
   .header-left h1 { font-size:34px; font-weight:800; margin-bottom:6px; letter-spacing:-1.5px; }
   .header-left p { color:var(--text-muted); font-size:15px; }
   
-  .btn-primary { background:var(--accent); color:#06070A; border:none; padding:14px 24px; border-radius:14px; font-weight:800; font-size:15px; cursor:pointer; display:inline-flex; align-items:center; gap:10px; transition:all 0.3s; box-shadow: 0 8px 25px rgba(198,255,61,0.2); }
+  .btn-primary { background:var(--accent); color:#06070A; border:none; padding:14px 24px; border-radius:14px; font-weight:800; font-size:15px; cursor:pointer; display:inline-flex; align-items:center; justify-content: center; gap:10px; transition:all 0.3s; box-shadow: 0 8px 25px rgba(198,255,61,0.2); white-space: nowrap; }
   .btn-primary:hover { background:#B0E632; transform:translateY(-2px); box-shadow: 0 12px 30px rgba(198,255,61,0.4); }
-  .btn-icon { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text-muted); width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:0.3s; }
+  .btn-icon { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text-muted); width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:0.3s; flex-shrink: 0;}
   .btn-icon:hover { background:rgba(239,68,68,0.2); color:#EF4444; border-color:#EF4444; }
 
   .card { background: var(--card-bg); backdrop-filter: blur(30px); border: 1px solid var(--card-border); border-radius:24px; padding:24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
@@ -54,26 +57,25 @@
   .client-card .stats { display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.05); padding-top:16px; margin-top:16px; }
   .client-card .stat-item .val { font-size:18px; font-weight:700; }
   .client-card .stat-item .lbl { font-size:12px; color:var(--text-muted); margin-top:2px; }
-  .open-profile-btn { position:absolute; bottom:24px; right:24px; background:var(--accent); color:#000; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:0.3s; }
-  .client-card:hover .open-profile-btn { opacity:1; }
 
-  .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); z-index:100; display:none; align-items:center; justify-content:center; }
+  .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); z-index:1000; display:none; align-items:center; justify-content:center; padding: 20px; }
   .modal-overlay.active { display:flex; }
-  .modal { background:#11141A; border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:32px; width:500px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+  .modal { background:#11141A; border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:32px; width:100%; max-width:500px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
   .modal h2 { font-size:24px; margin-bottom:20px; }
   .form-group { margin-bottom:16px; }
   .form-group label { display:block; font-size:13px; color:var(--text-muted); margin-bottom:8px; font-weight:600; }
-  .form-group input, .form-group select { width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:14px; color:#fff; font-size:15px; outline:none; }
+  .form-group input, .form-group select { width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:16px; color:#fff; font-size:16px; outline:none; }
   .form-group input:focus, .form-group select:focus { border-color:var(--accent); }
-  .form-row { display:flex; gap:12px; }
-  .form-row .form-group { flex:1; }
+  .form-row { display:flex; gap:12px; flex-wrap: wrap; }
+  .form-row .form-group { flex:1; min-width: 100px; }
   .modal-actions { display:flex; gap:12px; margin-top:24px; }
-  .btn-cancel { background:rgba(255,255,255,0.05); color:#fff; border:none; padding:14px; border-radius:12px; font-weight:600; cursor:pointer; flex:1; }
-  .btn-save { background:var(--accent); color:#06070A; border:none; padding:14px; border-radius:12px; font-weight:800; cursor:pointer; flex:2; }
+  .btn-cancel { background:rgba(255,255,255,0.05); color:#fff; border:none; padding:14px; border-radius:12px; font-weight:600; cursor:pointer; flex:1; font-size: 16px; }
+  .btn-save { background:var(--accent); color:#06070A; border:none; padding:14px; border-radius:12px; font-weight:800; cursor:pointer; flex:2; font-size: 16px; }
 
   .btn-back { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:10px 20px; border-radius:12px; cursor:pointer; display:flex; align-items:center; gap:10px; font-weight:600; font-size:14px; transition:0.3s; width:fit-content; }
   .btn-back:hover { background:rgba(255,255,255,0.1); }
-  .profile-header { display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:24px; border-radius:24px; border:1px solid var(--card-border); }
+  
+  .profile-header { display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:24px; border-radius:24px; border:1px solid var(--card-border); flex-wrap: wrap; gap: 20px; }
   .profile-header-left { display:flex; align-items:center; gap:24px; }
   .profile-avatar { width:80px; height:80px; border-radius:24px; background:rgba(198,255,61,0.1); border:2px solid var(--accent); display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:900; color:var(--accent); }
   .profile-info h2 { font-size:32px; margin-bottom:6px; }
@@ -84,17 +86,74 @@
   .metric-box .lbl { font-size:13px; color:var(--text-muted); text-transform:uppercase; font-weight:700; margin-bottom:10px; }
   .metric-box .val { font-size:36px; font-weight:800; color:#fff; }
   .metric-box .val span { font-size:16px; color:var(--text-muted); }
-  .edit-metric-btn { margin-top:15px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px 16px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; transition:0.3s; width:100%; }
+  .edit-metric-btn { margin-top:15px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:12px 16px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:600; transition:0.3s; width:100%; }
   .edit-metric-btn:hover { background:var(--accent); color:#000; border-color:var(--accent); }
 
-  .chart-container { grid-column: span 2; background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:24px; }
+  .chart-container { grid-column: span 2; background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:24px; overflow: hidden; }
 
-  /* СТИЛИ ДЛЯ ТРЕНИРОВОК */
   .workout-list { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
   .workout-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
   .workout-item .ex-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
   .workout-item .ex-details { font-size: 13px; color: var(--text-muted); }
   .workout-item .ex-weight { font-size: 18px; font-weight: 800; color: var(--accent); }
+
+  /* =========================================
+     МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВ)
+     ========================================= */
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    
+    /* Сайдбар превращается в нижнее меню */
+    .sidebar { 
+      width: 100%; height: 70px; flex-direction: row; position: fixed; bottom: 0; left: 0; 
+      padding: 0; border-right: none; border-top: 1px solid var(--card-border); 
+      justify-content: space-around; align-items: center; z-index: 999;
+      background: rgba(12, 15, 20, 0.95);
+    }
+    .logo { display: none; } /* Прячем логотип на телефоне */
+    .nav-item { 
+      flex-direction: column; padding: 10px; margin: 0; border-radius: 0; font-size: 10px; 
+      gap: 4px; flex: 1; justify-content: center; border: none; 
+    }
+    .nav-item i { font-size: 20px; }
+    .nav-item.active { background: transparent; color: var(--accent); }
+    .nav-item:last-child { display: none; } /* Прячем настройки на телефоне */
+
+    /* Основной контент */
+    .main { padding: 20px 16px 90px 16px; height: 100vh; } /* Отступ снизу под меню */
+    
+    .header { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .header-left h1 { font-size: 26px; }
+    .btn-primary { width: 100%; justify-content: center; padding: 16px; }
+
+    /* Карточки клиентов в одну колонку */
+    .clients-grid { grid-template-columns: 1fr; gap: 15px; }
+    .client-card { padding: 20px; }
+
+    /* Профиль клиента */
+    .profile-header { flex-direction: column; align-items: flex-start; padding: 20px; gap: 15px; }
+    .profile-header-left { gap: 16px; }
+    .profile-avatar { width: 60px; height: 60px; font-size: 24px; }
+    .profile-info h2 { font-size: 24px; }
+    .profile-info p { font-size: 13px; }
+    
+    /* Метрики в одну колонку, график на всю ширину */
+    .dashboard-grid { grid-template-columns: 1fr; gap: 15px; }
+    .chart-container { grid-column: span 1; padding: 15px; }
+    .metric-box { padding: 15px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .metric-box .lbl { margin: 0; }
+    .metric-box .val { font-size: 28px; }
+    .edit-metric-btn { width: auto; margin-top: 0; padding: 10px; }
+
+    /* Модальные окна на весь экран */
+    .modal { padding: 24px; max-height: 95vh; }
+    .form-group input, .form-group select { padding: 14px; font-size: 16px; }
+    .form-row { flex-direction: column; gap: 0; }
+    
+    /* Тренировки */
+    .workout-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+    .workout-item .ex-weight { align-self: flex-end; }
+  }
 </style>
 </head>
 <body>
@@ -105,7 +164,7 @@
   <div class="sidebar">
     <div class="logo"><i class="fa-solid fa-bolt"></i> Fitness <span>OS</span></div>
     <div class="nav-item active" id="nav-dash" onclick="showScreen('dashboard')"><i class="fa-solid fa-chart-pie"></i> Главная</div>
-    <div class="nav-item" id="nav-clients" onclick="showScreen('clients')"><i class="fa-solid fa-users"></i> Мои клиенты</div>
+    <div class="nav-item" id="nav-clients" onclick="showScreen('clients')"><i class="fa-solid fa-users"></i> Клиенты</div>
     <div class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Шаблоны</div>
     <div class="nav-item"><i class="fa-solid fa-book-open"></i> Упражнения</div>
     <div class="nav-item" style="margin-top:auto; border-top:1px solid rgba(255,255,255,0.05); padding-top:24px;"><i class="fa-solid fa-gear"></i> Настройки</div>
@@ -117,7 +176,7 @@
       <div class="header">
         <div class="header-left"><h1>Привет, Тренер!</h1><p>Твоя облачная панель</p></div>
       </div>
-      <div class="card" style="text-align:center; padding:60px;">
+      <div class="card" style="text-align:center; padding:40px 20px;">
         <h2 style="margin-bottom:10px;">База данных подключена</h2>
         <p style="color:var(--text-muted); margin-bottom:20px;">Теперь твои данные синхронизируются между всеми устройствами.</p>
         <button class="btn-primary" onclick="showScreen('clients')">Перейти к клиентам <i class="fa-solid fa-arrow-right"></i></button>
@@ -150,17 +209,17 @@
         <div class="metric-box">
           <div class="lbl">Вес</div>
           <div class="val" id="d-weight">0 <span>кг</span></div>
-          <button class="edit-metric-btn" onclick="openMetricModal('weight')">Обновить вес</button>
+          <button class="edit-metric-btn" onclick="openMetricModal('weight')">Обновить</button>
         </div>
         <div class="metric-box">
           <div class="lbl">% Жира</div>
           <div class="val" id="d-fat">0 <span>%</span></div>
-          <button class="edit-metric-btn" onclick="openMetricModal('fat')">Обновить % жира</button>
+          <button class="edit-metric-btn" onclick="openMetricModal('fat')">Обновить</button>
         </div>
         <div class="metric-box">
           <div class="lbl">Калории</div>
           <div class="val" id="d-cal">0 <span>ккал</span></div>
-          <button class="edit-metric-btn" onclick="openMetricModal('cal')">Обновить калории</button>
+          <button class="edit-metric-btn" onclick="openMetricModal('cal')">Обновить</button>
         </div>
 
         <div class="chart-container">
@@ -169,21 +228,18 @@
         </div>
       </div>
 
-      <!-- БЛОК ТРЕНИРОВОК -->
       <div class="card" style="margin-top:20px;">
-        <div class="header" style="margin-bottom: 20px;">
-          <div class="header-left"><h3 style="font-size:20px;">Назначенные тренировки</h3></div>
-          <button class="btn-primary" onclick="openWorkoutModal()"><i class="fa-solid fa-plus"></i> Добавить упражнение</button>
+        <div class="header" style="margin-bottom: 20px; flex-direction: row; align-items: center;">
+          <div class="header-left"><h3 style="font-size:20px;">Тренировки</h3></div>
+          <button class="btn-primary" onclick="openWorkoutModal()" style="width: auto; padding: 10px 16px; font-size: 14px;"><i class="fa-solid fa-plus"></i> Упражнение</button>
         </div>
-        <div class="workout-list" id="workout-list">
-          <!-- Сюда падают упражнения -->
-        </div>
+        <div class="workout-list" id="workout-list"></div>
       </div>
     </div>
 
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ КЛИЕНТА -->
+  <!-- МОДАЛЬНЫЕ ОКНА -->
   <div class="modal-overlay" id="addModal">
     <div class="modal">
       <h2>Новый клиент</h2>
@@ -203,7 +259,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: МЕТРИКИ -->
   <div class="modal-overlay" id="metricModal">
     <div class="modal">
       <h2 id="metric-title">Обновить</h2>
@@ -215,7 +270,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: УПРАЖНЕНИЯ -->
   <div class="modal-overlay" id="workoutModal">
     <div class="modal">
       <h2>Добавить упражнение</h2>
@@ -232,7 +286,6 @@
     </div>
   </div>
 
-  <!-- FIREBASE -->
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 
@@ -397,7 +450,6 @@
       });
     }
 
-    // --- УПРАЖНЕНИЯ ---
     function openWorkoutModal() { document.getElementById('workoutModal').classList.add('active'); }
     
     function saveWorkout() {
@@ -408,38 +460,4 @@
       
       if(!name) { alert('Введите название упражнения!'); return; }
 
-      const client = clients.find(c => c.id === currentClientId);
-      let workouts = client.workouts || [];
-      
-      workouts.push({ name, sets, reps, weight });
-      
-      db.ref('clients/' + currentClientId).update({ workouts: workouts }).then(() => {
-        closeModal('workoutModal');
-        document.getElementById('ex-name').value = '';
-      });
-    }
-
-    function renderWorkouts(client) {
-      const list = document.getElementById('workout-list');
-      list.innerHTML = '';
-      if(!client.workouts || client.workouts.length === 0) {
-        list.innerHTML = '<div style="color:var(--text-muted); font-size:14px;">Пока нет назначенных упражнений.</div>';
-        return;
-      }
-      client.workouts.forEach((w, index) => {
-        list.innerHTML += `
-          <div class="workout-item">
-            <div>
-              <div class="ex-name">${w.name}</div>
-              <div class="ex-details">${w.sets} подх. × ${w.reps} повт.</div>
-            </div>
-            <div class="ex-weight">${w.weight} кг</div>
-          </div>
-        `;
-      });
-    }
-
-    showScreen('dashboard');
-  </script>
-</body>
-</html>
+      const client = clients
