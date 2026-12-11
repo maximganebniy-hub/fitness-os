@@ -2,13 +2,62 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Проверка</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <style>
-  body { background-color: #06070A; color: #C6FF3D; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; }
-  h1 { font-size: 40px; }
+  :root { --bg: #06070A; --accent: #C6FF3D; --card-bg: rgba(22, 26, 34, 0.6); --card-border: rgba(255, 255, 255, 0.08); --text-muted: #8A9199; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter', sans-serif; }
+  body { background-color: var(--bg); background-image: url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; display: flex; height: 100vh; overflow: hidden; }
+  body::before { content: ''; position: absolute; inset: 0; background: rgba(6, 7, 10, 0.92); z-index: 1; }
+
+  .sidebar { width: 260px; background: rgba(18, 22, 30, 0.4); backdrop-filter: blur(40px); border-right: 1px solid var(--card-border); padding: 32px 24px; display: flex; flex-direction: column; z-index: 10; }
+  .logo { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+  .nav-item { padding: 14px 18px; border-radius: 14px; color: var(--text-muted); font-weight: 500; font-size: 15px; display: flex; align-items: center; gap: 14px; cursor: pointer; margin-bottom: 6px; }
+  .nav-item.active { background: linear-gradient(90deg, rgba(198,255,61,0.15) 0%, transparent 100%); color: var(--accent); font-weight: 600; border: 1px solid rgba(198,255,61,0.2); }
+
+  .main { flex: 1; padding: 40px 48px; overflow-y: auto; z-index: 10; display: flex; flex-direction: column; gap: 32px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-end; }
+  .header h1 { font-size: 32px; font-weight: 800; }
+  .header p { color: var(--text-muted); font-size: 15px; margin-top: 6px; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #A8E62D 100%); color: #000; border: none; padding: 14px 24px; border-radius: 16px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  
+  .grid-clients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: linear-gradient(145deg, rgba(40, 46, 60, 0.8), rgba(18, 22, 30, 0.9)); border: 1px solid var(--card-border); border-radius: 28px; padding: 28px; transition: 0.3s; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+  .card:hover { transform: translateY(-8px); border-color: rgba(198, 255, 61, 0.4); }
+  .card-name { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .card-goal { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+  .card-data { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; display: flex; justify-content: space-between; }
+  .data-val { font-size: 24px; font-weight: 800; }
+  .data-lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; }
 </style>
 </head>
 <body>
-  <h1>Сайт работает! 🎉</h1>
+
+  <div class="sidebar">
+    <div class="logo"><i class="fa-solid fa-bolt"></i> Fitness OS</div>
+    <div class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Дашборд</div>
+    <div class="nav-item"><i class="fa-solid fa-users"></i> Клиенты</div>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div><h1>Привет, Тренер! 👋</h1><p>Твоя команда</p></div>
+      <button class="btn-primary"><i class="fa-solid fa-plus"></i> Добавить</button>
+    </div>
+
+    <div class="grid-clients">
+      <div class="card">
+        <div class="card-name">Алексей</div>
+        <div class="card-goal">Набор массы</div>
+        <div class="card-data">
+          <div><div class="data-val">82.4 <span>кг</span></div><div class="data-lbl">Вес</div></div>
+          <div><div class="data-val" style="color:#C6FF3D;">14.8<span>%</span></div><div class="data-lbl">Жир</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
