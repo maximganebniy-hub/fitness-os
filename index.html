@@ -19,7 +19,6 @@
   .bg-glow-1 { position:absolute; top:-15%; left:-10%; width:700px; height:700px; background:var(--accent); filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
   .bg-glow-2 { position:absolute; bottom:-20%; right:-10%; width:600px; height:600px; background:#3B82F6; filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
 
-  /* САЙДБАР */
   .sidebar { width:270px; background: rgba(12, 15, 20, 0.8); backdrop-filter: blur(30px); border-right:1px solid var(--card-border); padding:28px; display:flex; flex-direction:column; z-index:10; }
   .logo { font-size:24px; font-weight:900; color:var(--accent); margin-bottom:45px; display:flex; align-items:center; gap:12px; letter-spacing:-1px; }
   .logo span { color:var(--text-main); font-weight:300; }
@@ -28,9 +27,7 @@
   .nav-item.active { background: linear-gradient(90deg, rgba(198,255,61,0.15) 0%, rgba(198,255,61,0.02) 100%); color:var(--accent); font-weight:700; border:1px solid rgba(198,255,61,0.3); }
   .nav-item i { width:22px; text-align:center; font-size:18px; }
 
-  /* ОСНОВНОЙ КОНТЕНТ */
   .main { flex:1; padding:36px 48px; overflow-y:auto; display:flex; flex-direction:column; gap:28px; z-index:10; }
-  
   .screen { display: none; flex-direction: column; gap: 28px; animation: fadeIn 0.4s ease-out; }
   .screen.active { display: flex; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -46,7 +43,6 @@
 
   .card { background: var(--card-bg); backdrop-filter: blur(30px); border: 1px solid var(--card-border); border-radius:24px; padding:24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
 
-  /* СПИСОК КЛИЕНТОВ */
   .clients-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:20px; }
   .client-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:24px; position:relative; transition:0.3s; }
   .client-card:hover { border-color:rgba(198,255,61,0.3); box-shadow:0 15px 40px rgba(0,0,0,0.4); }
@@ -61,20 +57,20 @@
   .open-profile-btn { position:absolute; bottom:24px; right:24px; background:var(--accent); color:#000; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; transition:0.3s; }
   .client-card:hover .open-profile-btn { opacity:1; }
 
-  /* МОДАЛЬНЫЕ ОКНА */
   .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); backdrop-filter:blur(5px); z-index:100; display:none; align-items:center; justify-content:center; }
   .modal-overlay.active { display:flex; }
-  .modal { background:#11141A; border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:32px; width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+  .modal { background:#11141A; border:1px solid rgba(255,255,255,0.1); border-radius:24px; padding:32px; width:500px; max-height:90vh; overflow-y:auto; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
   .modal h2 { font-size:24px; margin-bottom:20px; }
   .form-group { margin-bottom:16px; }
   .form-group label { display:block; font-size:13px; color:var(--text-muted); margin-bottom:8px; font-weight:600; }
   .form-group input, .form-group select { width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:14px; color:#fff; font-size:15px; outline:none; }
   .form-group input:focus, .form-group select:focus { border-color:var(--accent); }
+  .form-row { display:flex; gap:12px; }
+  .form-row .form-group { flex:1; }
   .modal-actions { display:flex; gap:12px; margin-top:24px; }
   .btn-cancel { background:rgba(255,255,255,0.05); color:#fff; border:none; padding:14px; border-radius:12px; font-weight:600; cursor:pointer; flex:1; }
   .btn-save { background:var(--accent); color:#06070A; border:none; padding:14px; border-radius:12px; font-weight:800; cursor:pointer; flex:2; }
 
-  /* ДАШБОРД КЛИЕНТА */
   .btn-back { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:10px 20px; border-radius:12px; cursor:pointer; display:flex; align-items:center; gap:10px; font-weight:600; font-size:14px; transition:0.3s; width:fit-content; }
   .btn-back:hover { background:rgba(255,255,255,0.1); }
   .profile-header { display:flex; justify-content:space-between; align-items:center; background:var(--card-bg); padding:24px; border-radius:24px; border:1px solid var(--card-border); }
@@ -92,6 +88,13 @@
   .edit-metric-btn:hover { background:var(--accent); color:#000; border-color:var(--accent); }
 
   .chart-container { grid-column: span 2; background:var(--card-bg); border:1px solid var(--card-border); border-radius:24px; padding:24px; }
+
+  /* СТИЛИ ДЛЯ ТРЕНИРОВОК */
+  .workout-list { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .workout-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .workout-item .ex-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .workout-item .ex-details { font-size: 13px; color: var(--text-muted); }
+  .workout-item .ex-weight { font-size: 18px; font-weight: 800; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -99,7 +102,6 @@
   <div class="bg-glow-1"></div>
   <div class="bg-glow-2"></div>
 
-  <!-- САЙДБАР -->
   <div class="sidebar">
     <div class="logo"><i class="fa-solid fa-bolt"></i> Fitness <span>OS</span></div>
     <div class="nav-item active" id="nav-dash" onclick="showScreen('dashboard')"><i class="fa-solid fa-chart-pie"></i> Главная</div>
@@ -111,7 +113,6 @@
 
   <div class="main">
     
-    <!-- ЭКРАН 1: ГЛАВНАЯ -->
     <div id="screen-dashboard" class="screen active">
       <div class="header">
         <div class="header-left"><h1>Привет, Тренер!</h1><p>Твоя облачная панель</p></div>
@@ -123,18 +124,14 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 2: СПИСОК КЛИЕНТОВ -->
     <div id="screen-clients" class="screen">
       <div class="header">
         <div class="header-left"><h1>Мои клиенты</h1><p>Нажми на клиента, чтобы открыть его дашборд</p></div>
         <button class="btn-primary" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Добавить клиента</button>
       </div>
-      <div class="clients-grid" id="clients-list">
-        <!-- Сюда падают клиенты из Firebase -->
-      </div>
+      <div class="clients-grid" id="clients-list"></div>
     </div>
 
-    <!-- ЭКРАН 3: ДАШБОРД КЛИЕНТА -->
     <div id="screen-profile" class="screen">
       <div class="btn-back" onclick="showScreen('clients')"><i class="fa-solid fa-arrow-left"></i> Назад к клиентам</div>
       
@@ -150,7 +147,6 @@
       </div>
 
       <div class="dashboard-grid">
-        <!-- Метрики -->
         <div class="metric-box">
           <div class="lbl">Вес</div>
           <div class="val" id="d-weight">0 <span>кг</span></div>
@@ -167,26 +163,32 @@
           <button class="edit-metric-btn" onclick="openMetricModal('cal')">Обновить калории</button>
         </div>
 
-        <!-- График -->
         <div class="chart-container">
           <h3 style="margin-bottom:15px; font-size:18px;">Динамика веса</h3>
           <div style="position:relative; height:220px; width:100%;"><canvas id="clientChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- БЛОК ТРЕНИРОВОК -->
+      <div class="card" style="margin-top:20px;">
+        <div class="header" style="margin-bottom: 20px;">
+          <div class="header-left"><h3 style="font-size:20px;">Назначенные тренировки</h3></div>
+          <button class="btn-primary" onclick="openWorkoutModal()"><i class="fa-solid fa-plus"></i> Добавить упражнение</button>
+        </div>
+        <div class="workout-list" id="workout-list">
+          <!-- Сюда падают упражнения -->
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ -->
+  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ КЛИЕНТА -->
   <div class="modal-overlay" id="addModal">
     <div class="modal">
       <h2>Новый клиент</h2>
-      <div class="form-group">
-        <label>Имя</label>
-        <input type="text" id="input-name" placeholder="Имя клиента">
-      </div>
-      <div class="form-group">
-        <label>Цель</label>
+      <div class="form-group"><label>Имя</label><input type="text" id="input-name" placeholder="Имя клиента"></div>
+      <div class="form-group"><label>Цель</label>
         <select id="input-goal">
           <option value="Набор массы">Набор массы</option>
           <option value="Похудение">Похудение</option>
@@ -201,14 +203,11 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ВВОД МЕТРИК -->
+  <!-- МОДАЛЬНОЕ ОКНО: МЕТРИКИ -->
   <div class="modal-overlay" id="metricModal">
     <div class="modal">
       <h2 id="metric-title">Обновить</h2>
-      <div class="form-group">
-        <label>Новое значение</label>
-        <input type="number" id="metric-input" step="0.1" placeholder="Введите цифру">
-      </div>
+      <div class="form-group"><label>Новое значение</label><input type="number" id="metric-input" step="0.1" placeholder="Введите цифру"></div>
       <div class="modal-actions">
         <button class="btn-cancel" onclick="closeModal('metricModal')">Отмена</button>
         <button class="btn-save" onclick="saveMetric()">Сохранить</button>
@@ -216,12 +215,28 @@
     </div>
   </div>
 
-  <!-- ПОДКЛЮЧАЕМ FIREBASE -->
+  <!-- МОДАЛЬНОЕ ОКНО: УПРАЖНЕНИЯ -->
+  <div class="modal-overlay" id="workoutModal">
+    <div class="modal">
+      <h2>Добавить упражнение</h2>
+      <div class="form-group"><label>Название</label><input type="text" id="ex-name" placeholder="Например: Жим лёжа"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Подходы</label><input type="number" id="ex-sets" value="4"></div>
+        <div class="form-group"><label>Повторения</label><input type="number" id="ex-reps" value="10"></div>
+        <div class="form-group"><label>Вес (кг)</label><input type="number" id="ex-weight" value="60"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal('workoutModal')">Отмена</button>
+        <button class="btn-save" onclick="saveWorkout()">Добавить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE -->
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 
   <script>
-    // --- КОНФИГ FIREBASE (ТВОИ КЛЮЧИ) ---
     const firebaseConfig = {
       apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q",
       authDomain: "fitness-os-trainer.firebaseapp.com",
@@ -232,64 +247,49 @@
       appId: "1:128176201491:web:992343779ab052a4f484e6"
     };
 
-    // Инициализация Firebase
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    const clientsRef = db.ref('clients'); // Ссылка на раздел клиентов
+    const clientsRef = db.ref('clients');
 
-    let clients = []; // Локальная копия для отрисовки
+    let clients = [];
     let currentClientId = null;
     let metricToUpdate = '';
     let chartInstance = null;
 
-    // --- СИНХРОНИЗАЦИЯ С ОБЛАКОМ ---
-    // Эта функция срабатывает каждый раз, когда данные в облаке меняются
     clientsRef.on('value', (snapshot) => {
       clients = [];
       const data = snapshot.val();
       if (data) {
-        // Firebase отдает данные в виде объекта, превращаем в массив
-        clients = Object.keys(data).map(key => {
-          return { id: key, ...data[key] };
-        });
+        clients = Object.keys(data).map(key => { return { id: key, ...data[key] }; });
       }
-      
-      // Если мы на экране списка или профиля — обновляем картинку
-      if(document.getElementById('screen-clients').classList.contains('active')) {
-        renderClients();
-      }
+      if(document.getElementById('screen-clients').classList.contains('active')) renderClients();
       if(document.getElementById('screen-profile').classList.contains('active') && currentClientId) {
         updateProfileMetrics();
+        renderWorkouts(clients.find(c => c.id === currentClientId));
       }
     });
 
-    // --- ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ ---
     function showScreen(screenName) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen-' + screenName).classList.add('active');
-
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       if(screenName === 'clients' || screenName === 'profile') document.getElementById('nav-clients').classList.add('active');
       else document.getElementById('nav-dash').classList.add('active');
-
       if(screenName === 'clients') renderClients();
     }
 
-    // --- ОТРИСОВКА СПИСКА ---
     function renderClients() {
       const grid = document.getElementById('clients-list');
       grid.innerHTML = '';
       if(clients.length === 0) {
-        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст. Добавьте первого клиента в облако.</div>';
+        grid.innerHTML = '<div style="grid-column: span 3; text-align: center; color: #8A9199; padding: 40px;">Список пуст.</div>';
         return;
       }
-
       clients.forEach(c => {
         const firstLetter = c.name.charAt(0).toUpperCase();
         let color = '#C6FF3D'; let bg = 'rgba(198,255,61,0.1)';
         if(firstLetter === 'М') { color = '#F97316'; bg = 'rgba(249,115,22,0.1)'; }
         if(firstLetter === 'Д') { color = '#3B82F6'; bg = 'rgba(59,130,246,0.1)'; }
-
         grid.innerHTML += `
           <div class="client-card">
             <div class="top">
@@ -302,13 +302,11 @@
               <div class="stat-item"><div class="val">${c.weight || 0} кг</div><div class="lbl">Вес</div></div>
               <div class="stat-item"><div class="val" style="color:${color};">${c.fat || 0}%</div><div class="lbl">Жир</div></div>
             </div>
-            <div class="open-profile-btn" onclick="openProfile('${c.id}')"><i class="fa-solid fa-arrow-right"></i></div>
           </div>
         `;
       });
     }
 
-    // --- ДОБАВЛЕНИЕ КЛИЕНТА (В ОБЛАКО) ---
     function openAddModal() { document.getElementById('addModal').classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
@@ -316,47 +314,28 @@
       const name = document.getElementById('input-name').value;
       const goal = document.getElementById('input-goal').value;
       if(!name) { alert('Введите имя!'); return; }
-
-      // Отправляем в Firebase
-      clientsRef.push({
-        name: name,
-        goal: goal,
-        weight: 0,
-        fat: 0,
-        cal: 0,
-        history: [0]
-      });
-      
+      clientsRef.push({ name: name, goal: goal, weight: 0, fat: 0, cal: 0, history: [0], workouts: [] });
       closeModal('addModal');
       document.getElementById('input-name').value = '';
     }
 
-    // --- УДАЛЕНИЕ ---
     function deleteClient(id, event) {
       event.stopPropagation();
-      if(confirm('Удалить клиента из облака?')) {
-        db.ref('clients/' + id).remove();
-      }
+      if(confirm('Удалить клиента из облака?')) db.ref('clients/' + id).remove();
     }
-
     function deleteCurrentClient() {
-      if(confirm('Удалить этого клиента навсегда?')) {
-        db.ref('clients/' + currentClientId).remove();
-        showScreen('clients');
-      }
+      if(confirm('Удалить этого клиента?')) { db.ref('clients/' + currentClientId).remove(); showScreen('clients'); }
     }
 
-    // --- ПРОФИЛЬ (ДАШБОРД) ---
     function openProfile(id) {
       currentClientId = id;
       const client = clients.find(c => c.id === id);
       if(!client) return;
-
       document.getElementById('p-avatar').innerText = client.name.charAt(0).toUpperCase();
       document.getElementById('p-name').innerText = client.name;
       document.getElementById('p-goal').innerText = 'Цель: ' + client.goal;
-      
       updateProfileMetrics();
+      renderWorkouts(client);
       showScreen('profile');
       drawChart(client);
     }
@@ -369,37 +348,30 @@
       document.getElementById('d-cal').innerHTML = `${client.cal || 0} <span>ккал</span>`;
     }
 
-    // --- ГРАФИК ---
     function drawChart(client) {
       if(chartInstance) chartInstance.destroy();
       const ctx = document.getElementById('clientChart').getContext('2d');
       let gradient = ctx.createLinearGradient(0, 0, 0, 400);
       gradient.addColorStop(0, 'rgba(198, 255, 61, 0.4)');
       gradient.addColorStop(1, 'rgba(198, 255, 61, 0.0)');
-
       let history = client.history || [client.weight || 0];
-      let labels = history.map((_, i) => `Запись ${i+1}`);
-
       chartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: labels,
+          labels: history.map((_, i) => `Запись ${i+1}`),
           datasets: [{ label: 'Вес', data: history, borderColor: '#C6FF3D', backgroundColor: gradient, borderWidth: 3, fill: true, tension: 0.4, pointBackgroundColor: '#06070A', pointBorderColor: '#C6FF3D', pointBorderWidth: 2 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(255,255,255,0.05)' } } } }
       });
     }
 
-    // --- ВВОД МЕТРИК (В ОБЛАКО) ---
     function openMetricModal(type) {
       metricToUpdate = type;
       const client = clients.find(c => c.id === currentClientId);
       let title = ''; let val = 0;
-      
       if(type === 'weight') { title = 'Новый вес (кг)'; val = client.weight || 0; }
       if(type === 'fat') { title = 'Новый % жира'; val = client.fat || 0; }
       if(type === 'cal') { title = 'Новая норма калорий'; val = client.cal || 0; }
-
       document.getElementById('metric-title').innerText = title;
       document.getElementById('metric-input').value = val;
       document.getElementById('metricModal').classList.add('active');
@@ -408,29 +380,65 @@
     function saveMetric() {
       const val = parseFloat(document.getElementById('metric-input').value);
       if(isNaN(val)) return;
-
       const client = clients.find(c => c.id === currentClientId);
       let updates = {};
-
       if(metricToUpdate === 'weight') {
         updates.weight = val;
         let newHistory = client.history || [];
         newHistory.push(val);
-        if(newHistory.length > 10) newHistory.shift(); // Оставляем 10
+        if(newHistory.length > 10) newHistory.shift();
         updates.history = newHistory;
       }
       if(metricToUpdate === 'fat') updates.fat = val;
       if(metricToUpdate === 'cal') updates.cal = val;
-
-      // Отправляем изменения в Firebase
       db.ref('clients/' + currentClientId).update(updates).then(() => {
         closeModal('metricModal');
         if(metricToUpdate === 'weight') drawChart(clients.find(c => c.id === currentClientId));
       });
     }
 
-    // --- СТАРТ ---
-    // При загрузке, если мы не на главной, запускаем проверку облака
+    // --- УПРАЖНЕНИЯ ---
+    function openWorkoutModal() { document.getElementById('workoutModal').classList.add('active'); }
+    
+    function saveWorkout() {
+      const name = document.getElementById('ex-name').value;
+      const sets = document.getElementById('ex-sets').value;
+      const reps = document.getElementById('ex-reps').value;
+      const weight = document.getElementById('ex-weight').value;
+      
+      if(!name) { alert('Введите название упражнения!'); return; }
+
+      const client = clients.find(c => c.id === currentClientId);
+      let workouts = client.workouts || [];
+      
+      workouts.push({ name, sets, reps, weight });
+      
+      db.ref('clients/' + currentClientId).update({ workouts: workouts }).then(() => {
+        closeModal('workoutModal');
+        document.getElementById('ex-name').value = '';
+      });
+    }
+
+    function renderWorkouts(client) {
+      const list = document.getElementById('workout-list');
+      list.innerHTML = '';
+      if(!client.workouts || client.workouts.length === 0) {
+        list.innerHTML = '<div style="color:var(--text-muted); font-size:14px;">Пока нет назначенных упражнений.</div>';
+        return;
+      }
+      client.workouts.forEach((w, index) => {
+        list.innerHTML += `
+          <div class="workout-item">
+            <div>
+              <div class="ex-name">${w.name}</div>
+              <div class="ex-details">${w.sets} подх. × ${w.reps} повт.</div>
+            </div>
+            <div class="ex-weight">${w.weight} кг</div>
+          </div>
+        `;
+      });
+    }
+
     showScreen('dashboard');
   </script>
 </body>
