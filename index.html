@@ -85,45 +85,72 @@
 
   <script>
     // 1. Локальное хранилище (вместо Firebase)
-    let clients = JSON.parse(localStorage.getItem('fitness_clients')) || [
-      { id: 1, name: 'Алексей', goal: 'Набор массы', weight: 82.4, fat: 14.8 }
-    ];
+       const firebaseConfig = { 
+      apiKey: "AIzaSyDNrLa8v1mv4NBlqrdyNBjx6wRSAR1sE2Q", 
+      authDomain: "fitness-os-trainer.firebaseapp.com", 
+      databaseURL: "https://fitness-os-trainer-default-rtdb.europe-west1.firebasedatabase.app", 
+      projectId: "fitness-os-trainer", 
+      storageBucket: "fitness-os-trainer.firebasestorage.app", 
+      messagingSenderId: "128176201491", 
+      appId: "1:128176201491:web:992343779ab052a4f484e6" 
+    };
+    
+    // Подключаем Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const clientsRef = db.ref('clients');
+    
+    let clients = [];
     let chart = null;
 
-    // 2. Отрисовка карточек
+    // 1. ЗАГРУЗКА ИЗ ОБЛАКА
+    clientsRef.on('value', (snapshot) => {
+      clients = [];
+      const data = snapshot.val();
+      if (data) {
+        clients = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+      }
+      renderClients();
+    });
+
+    // 2. ОТРИСОВКА
     function renderClients() {
       const g = document.getElementById('clients-grid');
       g.innerHTML = '';
+      if(clients.length === 0) {
+        g.innerHTML = '<div style="color:#8A9199;">Список пуст. Нажмите «Добавить».</div>';
+        return;
+      }
       clients.forEach(c => {
-        g.innerHTML += `<div class="card" onclick="openProfile(${c.id})"><div class="card-name">${c.name}</div><div class="card-goal">${c.goal}</div><div class="card-data"><div><div class="data-val">${c.weight} <span>кг</span></div><div class="data-lbl">Вес</div></div><div><div class="data-val" style="color:#F97316;">${c.fat}<span>%</span></div><div class="data-lbl">Жир</div></div></div></div>`;
+        g.innerHTML += `<div class="card" onclick="openProfile('${c.id}')"><div class="card-name">${c.name}</div><div class="card-goal">${c.goal}</div><div class="card-data"><div><div class="data-val">${c.weight || 0} <span>кг</span></div><div class="data-lbl">Вес</div></div><div><div class="data-val" style="color:#F97316;">${c.fat || 0}<span>%</span></div><div class="data-lbl">Жир</div></div></div></div>`;
       });
     }
 
-    // 3. Сохранение клиента
+    // 3. СОХРАНЕНИЕ В ОБЛАКО
     function saveClient() {
       const n = document.getElementById('in-name').value;
       const g = document.getElementById('in-goal').value;
       const w = parseFloat(document.getElementById('in-weight').value) || 0;
+      
       if(!n) return alert('Введите имя');
       
-      clients.push({ id: Date.now(), name: n, goal: g, weight: w, fat: 0 });
-      localStorage.setItem('fitness_clients', JSON.stringify(clients));
-      renderClients();
+      // Отправляем в Firebase
+      clientsRef.push({ name: n, goal: g, weight: w, fat: 0 });
       
       document.getElementById('addModal').classList.remove('active');
       document.getElementById('in-name').value = '';
       document.getElementById('in-weight').value = '';
     }
 
-    // 4. Открытие профиля
+    // 4. ОТКРЫТИЕ ПРОФИЛЯ
     function openProfile(id) {
       const c = clients.find(x => x.id === id);
       if(!c) return;
       
       document.getElementById('m-name').innerText = c.name;
       document.getElementById('m-goal').innerText = c.goal;
-      document.getElementById('m-weight').innerText = c.weight + ' кг';
-      document.getElementById('m-fat').innerText = c.fat + ' %';
+      document.getElementById('m-weight').innerText = (c.weight || 0) + ' кг';
+      document.getElementById('m-fat').innerText = (c.fat || 0) + ' %';
       
       document.getElementById('profileModal').classList.add('active');
 
@@ -141,9 +168,6 @@
         });
       }, 100);
     }
-
-    // Запуск
-    renderClients();
   </script>
 </body>
 </html>
