@@ -310,7 +310,7 @@
     }
 
     // 6. ПРОФИЛЬ
-    function openProfile(id) {
+        function openProfile(id) {
       currentClientId = id; 
       const c = clients.find(x => x.id === id); 
       if(!c) return;
@@ -343,6 +343,7 @@
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } }
         });
       }, 100);
+    }
     }
 
     // 7. ОТЧЕТ
