@@ -19,7 +19,6 @@
   .bg-glow-1 { position:absolute; top:-15%; left:-10%; width:700px; height:700px; background:var(--accent); filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
   .bg-glow-2 { position:absolute; bottom:-20%; right:-10%; width:600px; height:600px; background:#3B82F6; filter:blur(300px); opacity:0.07; z-index:0; pointer-events:none; }
 
-  /* САЙДБАР (ДЛЯ ПК) */
   .sidebar { width:270px; background: rgba(12, 15, 20, 0.8); backdrop-filter: blur(30px); border-right:1px solid var(--card-border); padding:28px; display:flex; flex-direction:column; z-index:10; }
   .logo { font-size:24px; font-weight:900; color:var(--accent); margin-bottom:45px; display:flex; align-items:center; gap:12px; letter-spacing:-1px; }
   .logo span { color:var(--text-main); font-weight:300; }
@@ -28,9 +27,7 @@
   .nav-item.active { background: linear-gradient(90deg, rgba(198,255,61,0.15) 0%, rgba(198,255,61,0.02) 100%); color:var(--accent); font-weight:700; border:1px solid rgba(198,255,61,0.3); }
   .nav-item i { width:22px; text-align:center; font-size:18px; }
 
-  /* ОСНОВНОЙ КОНТЕНТ */
   .main { flex:1; padding:36px 48px; overflow-y:auto; display:flex; flex-direction:column; gap:28px; z-index:10; height: 100vh; }
-  
   .screen { display: none; flex-direction: column; gap: 28px; animation: fadeIn 0.4s ease-out; }
   .screen.active { display: flex; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -97,60 +94,34 @@
   .workout-item .ex-details { font-size: 13px; color: var(--text-muted); }
   .workout-item .ex-weight { font-size: 18px; font-weight: 800; color: var(--accent); }
 
-  /* =========================================
-     МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВ)
-     ========================================= */
   @media (max-width: 768px) {
     body { flex-direction: column; }
-    
-    /* Сайдбар превращается в нижнее меню */
-    .sidebar { 
-      width: 100%; height: 70px; flex-direction: row; position: fixed; bottom: 0; left: 0; 
-      padding: 0; border-right: none; border-top: 1px solid var(--card-border); 
-      justify-content: space-around; align-items: center; z-index: 999;
-      background: rgba(12, 15, 20, 0.95);
-    }
-    .logo { display: none; } /* Прячем логотип на телефоне */
-    .nav-item { 
-      flex-direction: column; padding: 10px; margin: 0; border-radius: 0; font-size: 10px; 
-      gap: 4px; flex: 1; justify-content: center; border: none; 
-    }
+    .sidebar { width: 100%; height: 70px; flex-direction: row; position: fixed; bottom: 0; left: 0; padding: 0; border-right: none; border-top: 1px solid var(--card-border); justify-content: space-around; align-items: center; z-index: 999; background: rgba(12, 15, 20, 0.95); }
+    .logo { display: none; }
+    .nav-item { flex-direction: column; padding: 10px; margin: 0; border-radius: 0; font-size: 10px; gap: 4px; flex: 1; justify-content: center; border: none; }
     .nav-item i { font-size: 20px; }
     .nav-item.active { background: transparent; color: var(--accent); }
-    .nav-item:last-child { display: none; } /* Прячем настройки на телефоне */
-
-    /* Основной контент */
-    .main { padding: 20px 16px 90px 16px; height: 100vh; } /* Отступ снизу под меню */
-    
+    .nav-item:last-child { display: none; }
+    .main { padding: 20px 16px 90px 16px; height: 100vh; }
     .header { flex-direction: column; align-items: flex-start; gap: 15px; }
     .header-left h1 { font-size: 26px; }
     .btn-primary { width: 100%; justify-content: center; padding: 16px; }
-
-    /* Карточки клиентов в одну колонку */
     .clients-grid { grid-template-columns: 1fr; gap: 15px; }
     .client-card { padding: 20px; }
-
-    /* Профиль клиента */
     .profile-header { flex-direction: column; align-items: flex-start; padding: 20px; gap: 15px; }
     .profile-header-left { gap: 16px; }
     .profile-avatar { width: 60px; height: 60px; font-size: 24px; }
     .profile-info h2 { font-size: 24px; }
     .profile-info p { font-size: 13px; }
-    
-    /* Метрики в одну колонку, график на всю ширину */
     .dashboard-grid { grid-template-columns: 1fr; gap: 15px; }
     .chart-container { grid-column: span 1; padding: 15px; }
     .metric-box { padding: 15px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
     .metric-box .lbl { margin: 0; }
     .metric-box .val { font-size: 28px; }
     .edit-metric-btn { width: auto; margin-top: 0; padding: 10px; }
-
-    /* Модальные окна на весь экран */
     .modal { padding: 24px; max-height: 95vh; }
     .form-group input, .form-group select { padding: 14px; font-size: 16px; }
     .form-row { flex-direction: column; gap: 0; }
-    
-    /* Тренировки */
     .workout-item { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
     .workout-item .ex-weight { align-self: flex-end; }
   }
@@ -239,7 +210,6 @@
 
   </div>
 
-  <!-- МОДАЛЬНЫЕ ОКНА -->
   <div class="modal-overlay" id="addModal">
     <div class="modal">
       <h2>Новый клиент</h2>
@@ -313,7 +283,13 @@
       clients = [];
       const data = snapshot.val();
       if (data) {
-        clients = Object.keys(data).map(key => { return { id: key, ...data[key] }; });
+        clients = Object.keys(data).map(key => { 
+          let c = data[key];
+          // Защита: если у старого клиента нет массива тренировок, создаем его
+          if (!c.workouts) c.workouts = [];
+          if (!c.history) c.history = [c.weight || 0];
+          return { id: key, ...c }; 
+        });
       }
       if(document.getElementById('screen-clients').classList.contains('active')) renderClients();
       if(document.getElementById('screen-profile').classList.contains('active') && currentClientId) {
@@ -454,10 +430,4 @@
     
     function saveWorkout() {
       const name = document.getElementById('ex-name').value;
-      const sets = document.getElementById('ex-sets').value;
-      const reps = document.getElementById('ex-reps').value;
-      const weight = document.getElementById('ex-weight').value;
-      
-      if(!name) { alert('Введите название упражнения!'); return; }
-
-      const client = clients
+      const sets = document.getElementById('ex-sets').value
